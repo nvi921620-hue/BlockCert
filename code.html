@@ -1,0 +1,351 @@
+Dưới đây là mã nguồn hoàn chỉnh của trang đăng nhập/trang chủ mới sau khi đã tích hợp giao diện cổ điển mang phong cách di sản (Heritage Style) kết hợp với nền Burgundy sâu, giấy da Parchment cổ kính và các chi tiết viền vàng chuẩn chỉnh theo yêu cầu của bạn.
+
+Tôi cũng đã tinh chỉnh lại cấu trúc để đảm bảo tính scannable cao, đồng bộ hóa các font chữ và màu sắc theo đúng config Tailwind mà bạn đã cung cấp.
+
+```html
+<!DOCTYPE html>
+<html class="light" lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>BlockCert - Hệ thống xác thực chứng chỉ số bảo mật</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#8b0000",
+                        "primary": "#610000",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#5a403c",
+                        "on-primary-fixed-variant": "#920703",
+                        "inverse-on-surface": "#f2f1ec",
+                        "on-background": "#1b1c19",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#410000",
+                        "primary-fixed": "#ffdad4",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#b52619",
+                        "secondary-fixed": "#ffe088",
+                        "on-primary-container": "#ff907f",
+                        "surface-bright": "#fbf9f4",
+                        "secondary": "#735c00",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "outline": "#8e706b",
+                        "background": "#410000",
+                        "tertiary-fixed": "#e5e2e1",
+                        "tertiary": "#2c2c2c",
+                        "surface-variant": "#e4e2dd",
+                        "secondary-fixed-dim": "#e9c349",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#fed65b",
+                        "surface-dim": "#dbdad5",
+                        "surface-container-highest": "#e4e2dd",
+                        "inverse-primary": "#ffb4a8",
+                        "surface-container": "#f0eee9",
+                        "tertiary-container": "#434242",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#574500",
+                        "on-secondary-container": "#745c00",
+                        "on-surface": "#1b1c19",
+                        "outline-variant": "#e3beb8",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "inverse-surface": "#30312e",
+                        "primary-fixed-dim": "#ffb4a8",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "surface-container-low": "#f5f3ee",
+                        "surface-container-high": "#eae8e3",
+                        "on-secondary-fixed": "#241a00",
+                        "surface": "#410000",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#b1aeae"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "unit": "8px",
+                        "container-max": "1200px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Be Vietnam Pro"],
+                        "title-md": ["Manrope"],
+                        "headline-lg-mobile": ["Manrope"],
+                        "label-sm": ["Be Vietnam Pro"],
+                        "display-lg": ["Manrope"],
+                        "headline-lg": ["Manrope"],
+                        "body-md": ["Be Vietnam Pro"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .heritage-mask {
+            mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+        }
+        .gold-seal-border {
+            border-left: 3px solid #D4AF37;
+        }
+        .paper-shadow {
+            box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.6);
+        }
+        .parchment-bg {
+            background-color: #F5F1E6;
+            background-image: url("https://www.transparenttextures.com/patterns/paper.png");
+        }
+    </style>
+</head>
+<body class="bg-background font-body-md text-white selection:bg-secondary-container selection:text-on-secondary-container">
+
+    <header class="fixed top-0 left-0 w-full z-50 flex justify-center bg-primary/95 backdrop-blur-md border-b border-white/10 shadow-lg transition-all duration-300" id="main-nav">
+        <div class="max-w-[1200px] w-full flex justify-between items-center px-gutter py-4">
+            <div class="flex items-center gap-8">
+                <span class="text-title-md font-title-md font-bold text-secondary-fixed tracking-tight flex items-center gap-2">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">gavel</span>
+                    BlockCert
+                </span>
+                <nav class="hidden md:flex gap-6">
+                    <a class="text-white font-bold border-b-2 border-secondary-fixed py-1 hover:text-secondary-fixed transition-colors duration-200" href="#">Trang chủ</a>
+                </nav>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="hidden md:block text-primary-fixed/80 hover:text-white transition-colors duration-200 text-label-sm font-label-sm uppercase tracking-wider">Truy cập công khai</button>
+                <button class="bg-secondary-container text-on-secondary-container px-6 py-2.5 rounded-sm text-label-sm font-label-sm font-bold hover:bg-secondary-fixed transition-all duration-150 shadow-md">Nhà tuyển dụng</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-24">
+        <section class="relative min-h-[85vh] flex items-center overflow-hidden">
+            <div class="absolute inset-0 z-0 opacity-10 pointer-events-none bg-[radial-gradient(#ffe088_1px,transparent_1px)] [background-size:16px_16px]"></div>
+            
+            <div class="max-w-[1200px] mx-auto w-full px-gutter grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10 py-12">
+                <div class="max-w-xl space-y-6">
+                    <span class="inline-block text-secondary-fixed font-label-sm text-label-sm uppercase tracking-[0.25em] bg-white/5 px-3 py-1 border border-white/10">
+                        Chứng thực số bảo mật
+                    </span>
+                    <h1 class="font-display-lg text-display-lg text-white leading-tight">
+                        Nền tảng xác thực <br> <span class="text-secondary-fixed">chứng chỉ số vĩnh viễn.</span>
+                    </h1>
+                    <p class="font-body-lg text-body-lg text-primary-fixed/80 leading-relaxed">
+                        BlockCert kết hợp công nghệ bảo mật phi tập trung hiện đại với quy chuẩn lưu trữ minh bạch, mang lại sự tin cậy tuyệt đối và bất biến cho bằng cấp và chứng chỉ giáo dục.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-4">
+                        <button class="bg-secondary-container text-on-secondary-container px-8 py-4 font-bold rounded-sm transition-all hover:brightness-110 hover:scale-[1.02] active:scale-98 shadow-lg">
+                            Tìm hiểu thêm
+                        </button>
+                        <button class="border-2 border-white/20 text-white px-8 py-4 font-bold rounded-sm hover:bg-white/5 hover:border-white/40 transition-all">
+                            Quy trình đối soát
+                        </button>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <div class="parchment-bg p-8 md:p-10 paper-shadow border border-outline-variant/40 relative rounded-sm">
+                        <div class="relative z-10 space-y-6">
+                            <div class="flex items-center gap-3 border-b border-on-surface/10 pb-4">
+                                <span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+                                <h2 class="font-title-md text-title-md text-primary font-bold">Trung tâm xác thực văn bằng</h2>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-label-sm font-label-sm text-on-surface-variant mb-2 uppercase tracking-wide font-semibold">Mã số văn bằng / chứng chỉ</label>
+                                    <input class="w-full bg-white/60 border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary p-4 transition-all text-on-surface rounded-sm placeholder:text-on-surface-variant/50 font-mono" placeholder="Nhập mã văn bằng (VD: DHKG-...)" type="text">
+                                </div>
+                                <div>
+                                    <label class="block text-label-sm font-label-sm text-on-surface-variant mb-2 uppercase tracking-wide font-semibold">Họ và tên người sở hữu</label>
+                                    <input class="w-full bg-white/60 border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary p-4 transition-all text-on-surface rounded-sm placeholder:text-on-surface-variant/50" placeholder="Nhập họ tên đầy đủ ghi trên bằng" type="text">
+                                </div>
+                                
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                                    <button class="w-full bg-primary text-on-primary py-4 font-bold flex items-center justify-center gap-2 hover:bg-primary-container transition-all group shadow-md rounded-sm">
+                                        Xác thực ngay
+                                        <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform text-[18px]">arrow_forward</span>
+                                    </button>
+                                    <button class="w-full border-2 border-primary text-primary py-4 font-bold flex items-center justify-center gap-2 hover:bg-primary/5 transition-all rounded-sm">
+                                        <span class="material-symbols-outlined text-[18px]">qr_code_scanner</span>
+                                        Quét mã QR
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="pt-6 border-t border-on-surface/10 flex items-center justify-between text-on-surface-variant/80 italic text-label-sm">
+                                <span class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-[14px] text-primary">shield</span>
+                                    Bảo mật chuỗi khối phi tập trung
+                                </span>
+                                <div class="flex gap-1.5">
+                                    <div class="w-2 h-2 rounded-full bg-primary"></div>
+                                    <div class="w-2 h-2 rounded-full bg-primary/40"></div>
+                                    <div class="w-2 h-2 rounded-full bg-primary/20"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-3 -right-3 w-full h-full border border-secondary-fixed/20 -z-10 rounded-sm"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 bg-black/20 border-t border-b border-white/5">
+            <div class="max-w-[1200px] mx-auto w-full px-gutter">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                    <div class="md:col-span-7 bg-white/5 border border-white/10 p-8 flex flex-col justify-between group relative overflow-hidden rounded-sm backdrop-blur-sm">
+                        <div class="space-y-4 relative z-10">
+                            <span class="material-symbols-outlined text-secondary-fixed text-4xl">school</span>
+                            <h3 class="font-headline-lg text-headline-lg text-white leading-tight">Dành cho <br>Cơ sở Đào tạo</h3>
+                            <p class="font-body-md text-primary-fixed/70 max-w-md">
+                                Quy trình số hóa và đồng bộ hồ sơ văn bằng toàn diện. Giảm thiểu rủi ro giả mạo thông tin tối đa, tối ưu hóa quy trình tra cứu và xác minh biểu mẫu công khai công tác quản lý.
+                            </p>
+                        </div>
+                        <div class="pt-8 relative z-10">
+                            <button class="group flex items-center gap-2 font-bold text-secondary-fixed hover:text-white transition-all">
+                                Đăng ký hợp tác cổng trường <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">chevron_right</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-5 bg-secondary-container text-on-secondary-container p-8 flex flex-col justify-between relative overflow-hidden rounded-sm shadow-xl">
+                        <div class="space-y-4 relative z-10">
+                            <span class="material-symbols-outlined text-primary text-4xl">business_center</span>
+                            <h3 class="font-headline-lg text-headline-lg text-primary leading-tight">Cổng thông tin <br>Nhà tuyển dụng</h3>
+                            <p class="font-body-md text-on-secondary-container/80">
+                                Kiểm tra tức thời thông tin ứng viên một cách chuẩn xác từ bảng điểm chi tiết đến trạng thái văn bằng, loại bỏ hoàn toàn các khâu xác minh thủ tục giấy tờ truyền thống.
+                            </p>
+                        </div>
+                        <div class="pt-8 relative z-10">
+                            <button class="bg-primary text-on-primary px-6 py-3 font-bold hover:bg-primary-container transition-colors shadow-md rounded-sm text-sm">
+                                Truy cập cổng tra cứu công khai
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-4 bg-white/5 border border-white/10 p-6 gold-seal-border rounded-sm">
+                        <div class="text-display-lg font-display-lg text-secondary-fixed mb-1">5M+</div>
+                        <div class="font-label-sm text-label-sm text-primary-fixed/60 uppercase tracking-widest">Văn bằng đã lưu ký</div>
+                    </div>
+                    <div class="md:col-span-4 bg-white/5 border border-white/10 p-6 gold-seal-border rounded-sm">
+                        <div class="text-display-lg font-display-lg text-secondary-fixed mb-1">200+</div>
+                        <div class="font-label-sm text-label-sm text-primary-fixed/60 uppercase tracking-widest">Đối tác liên kết</div>
+                    </div>
+                    <div class="md:col-span-4 bg-white/5 border border-white/10 p-6 gold-seal-border rounded-sm">
+                        <div class="text-display-lg font-display-lg text-secondary-fixed mb-1">100%</div>
+                        <div class="font-label-sm text-label-sm text-primary-fixed/60 uppercase tracking-widest">Toàn vẹn trên Blockchain</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 bg-primary/10">
+            <div class="max-w-[1200px] mx-auto w-full px-gutter">
+                <div class="flex flex-col items-center text-center mb-12">
+                    <h2 class="font-headline-lg text-headline-lg text-white mb-3">Mô phỏng văn bằng gốc lưu trữ</h2>
+                    <div class="w-16 h-0.5 bg-secondary-fixed"></div>
+                </div>
+                
+                <div class="max-w-3xl mx-auto parchment-bg p-8 md:p-12 shadow-2xl relative rounded-sm border border-outline-variant/30 text-on-surface">
+                    <div class="border-2 border-double border-primary/30 p-6 md:p-8 relative flex flex-col items-center text-center">
+                        
+                        <div class="space-y-1 mb-8">
+                            <h3 class="text-lg font-bold uppercase tracking-wider text-primary">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</h3>
+                            <p class="text-xs font-semibold italic border-b border-on-surface/20 pb-3 max-w-xs mx-auto text-on-surface-variant">Độc lập - Tự do - Hạnh phúc</p>
+                        </div>
+                        
+                        <h4 class="text-3xl font-bold tracking-wider text-primary-container my-6" style="font-family: 'Times New Roman', Times, serif;">
+                            BẰNG TỐT NGHIỆP ĐẠI HỌC
+                        </h4>
+                        
+                        <div class="space-y-4 font-serif text-sm md:text-base max-w-xl mx-auto leading-relaxed text-left pt-2">
+                            <p>Hiệu trưởng Trường Đại học Kiên Giang công nhận:</p>
+                            <p class="font-sans text-lg font-bold text-center border-b border-dashed border-on-surface/30 py-1 uppercase text-primary">
+                                Nguyễn Thúy Vi
+                            </p>
+                            <p class="grid grid-cols-2 gap-2 text-sm font-sans">
+                                <span>Sinh ngày: <strong class="text-on-surface">**/**/2004</strong></span>
+                                <span>Mã số sinh viên: <strong class="text-on-surface">22082006173</strong></span>
+                            </p>
+                            <p>Đã tốt nghiệp trình độ Đại học hệ đào tạo chính quy.</p>
+                            <p class="grid grid-cols-2 gap-2 text-sm font-sans">
+                                <span>Ngành học: <strong class="text-on-surface">Công nghệ thông tin</strong></span>
+                                <span>Xếp loại tốt nghiệp: <strong class="text-on-surface">Giỏi</strong></span>
+                            </p>
+                        </div>
+                        
+                        <div class="flex flex-col sm:flex-row justify-between w-full items-center sm:items-end mt-12 pt-6 border-t border-on-surface/10 gap-6">
+                            <div class="text-left font-mono text-[11px] text-on-surface-variant/80 space-y-1 self-start sm:self-auto">
+                                <p>Số hiệu văn bằng: BC-2026-8892</p>
+                                <p>Quyết định cấp ngày: 12/05/2026</p>
+                                <p class="text-primary font-semibold">Mạng liên kết: Sepolia Testnet</p>
+                            </div>
+                            <div class="flex flex-col items-center gap-1.5">
+                                <div class="w-24 h-24 bg-white p-1.5 border border-outline-variant rounded-sm flex items-center justify-center shadow-inner">
+                                    <span class="material-symbols-outlined text-6xl text-primary">qr_code_2</span>
+                                </div>
+                                <p class="text-[10px] uppercase font-bold tracking-wider text-primary">Verified by BlockCert</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="w-full bg-primary border-t border-white/10 mt-auto">
+        <div class="max-w-[1200px] mx-auto w-full py-10 px-gutter flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex flex-col items-center md:items-start text-center md:text-left">
+                <span class="text-title-md font-title-md text-secondary-fixed font-bold tracking-wide">BlockCert</span>
+                <p class="text-label-sm font-label-sm text-primary-fixed/60 mt-1">© 2026 BlockCert. Hệ thống lưu ký và đối soát dữ liệu bất biến chuỗi khối.</p>
+            </div>
+            <div class="flex gap-6">
+                <a class="text-primary-fixed/80 hover:text-secondary-fixed transition-colors text-label-sm font-label-sm" href="#">Điều khoản</a>
+                <a class="text-primary-fixed/80 hover:text-secondary-fixed transition-colors text-label-sm font-label-sm" href="#">Bảo mật</a>
+                <a class="text-primary-fixed/80 hover:text-secondary-fixed transition-colors text-label-sm font-label-sm" href="#">Hỗ trợ kỹ thuật</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Adjust navbar style on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('main-nav');
+            if (window.scrollY > 20) {
+                nav.classList.add('py-2', 'shadow-2xl');
+                nav.classList.remove('py-4');
+            } else {
+                nav.classList.add('py-4');
+                nav.classList.remove('py-2', 'shadow-2xl');
+            }
+        });
+    </script>
+</body>
+</html>
+
+```

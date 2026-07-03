@@ -1,0 +1,8 @@
+RewriteEngine On
+# Thêm dòng này để Apache biết bạn đang chạy trong thư mục /vi/
+RewriteBase /vi/
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+# Sửa lại đường dẫn index.php cho chuẩn
+RewriteRule ^(.*)$ index.php [L,QSA]

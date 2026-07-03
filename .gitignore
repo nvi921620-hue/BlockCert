@@ -1,0 +1,7 @@
+node_modules/
+vendor/
+logs/
+storage/cert_scans/
+.env
+composer.lock
+package-lock.json

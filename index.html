@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BlockCert – Hệ thống xác thực văn bằng Blockchain</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!DOCTYPE html>
+
+<html class="dark" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#d4e4fa",
+                    "inverse-primary": "#565e74",
+                    "inverse-surface": "#d4e4fa",
+                    "background": "#051424",
+                    "primary-fixed-dim": "#bec6e0",
+                    "error": "#ffb4ab",
+                    "on-tertiary": "#00363e",
+                    "surface-container-low": "#0d1c2d",
+                    "on-surface-variant": "#c6c6cd",
+                    "tertiary-fixed": "#a2eeff",
+                    "on-background": "#d4e4fa",
+                    "surface-container": "#122131",
+                    "on-tertiary-fixed-variant": "#004e5a",
+                    "surface-tint": "#bec6e0",
+                    "tertiary-container": "#001b20",
+                    "outline": "#909097",
+                    "surface-variant": "#273647",
+                    "primary-fixed": "#dae2fd",
+                    "surface": "#051424",
+                    "outline-variant": "#45464d",
+                    "error-container": "#93000a",
+                    "on-secondary": "#002e6a",
+                    "tertiary-fixed-dim": "#2fd9f4",
+                    "secondary": "#adc6ff",
+                    "on-tertiary-fixed": "#001f25",
+                    "on-primary-fixed": "#131b2e",
+                    "secondary-fixed": "#d8e2ff",
+                    "on-primary-container": "#798098",
+                    "on-secondary-fixed": "#001a42",
+                    "on-error-container": "#ffdad6",
+                    "on-secondary-container": "#e6ecff",
+                    "surface-container-lowest": "#010f1f",
+                    "surface-dim": "#051424",
+                    "surface-bright": "#2c3a4c",
+                    "on-tertiary-container": "#008ea1",
+                    "surface-container-high": "#1c2b3c",
+                    "on-error": "#690005",
+                    "primary-container": "#0f172a",
+                    "on-secondary-fixed-variant": "#004395",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "on-primary": "#283044",
+                    "primary": "#bec6e0",
+                    "tertiary": "#2fd9f4",
+                    "inverse-on-surface": "#233143",
+                    "secondary-container": "#0566d9",
+                    "surface-container-highest": "#273647",
+                    "secondary-fixed-dim": "#adc6ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "container-max": "1280px",
+                    "margin-desktop": "40px",
+                    "unit": "8px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "label-mono": ["JetBrains Mono"],
+                    "stat-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-mono": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "stat-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #051424;
+            background-image: 
+                radial-gradient(circle at 2px 2px, rgba(181, 230, 255, 0.05) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+        .glass-card {
+            background: rgba(39, 54, 71, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-floating {
+            background: rgba(39, 54, 71, 0.8);
+            backdrop-filter: blur(40px);
+            border: 1px solid rgba(173, 198, 255, 0.3);
+        }
+        .cyan-glow {
+            box-shadow: 0 0 20px rgba(47, 217, 244, 0.1);
+        }
+        .cyan-glow:hover {
+            box-shadow: 0 0 30px rgba(47, 217, 244, 0.2);
+        }
+        .scan-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #2fd9f4, transparent);
+            position: absolute;
+            width: 100%;
+            top: -2px;
+            animation: scan 3s linear infinite;
+        }
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            50% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface flex flex-col min-h-screen selection:bg-tertiary selection:text-on-tertiary">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 bg-surface/60 dark:bg-surface/60 backdrop-blur-xl border-b border-white/10 z-50">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="security">security</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-secondary dark:text-secondary">BlockCert</span>
+</div>
+<nav class="hidden md:flex gap-8">
+<a class="text-secondary font-bold font-body-md text-body-md transition-colors duration-200 hover:text-tertiary" href="#">Home</a>
+<a class="text-on-surface-variant font-body-md text-body-md transition-colors duration-200 hover:text-tertiary" href="#">Nhà trường</a>
+<a class="text-on-surface-variant font-body-md text-body-md transition-colors duration-200 hover:text-tertiary" href="#">Sinh viên</a>
+<a class="text-on-surface-variant font-body-md text-body-md transition-colors duration-200 hover:text-tertiary" href="#">Nhà tuyển dụng</a>
+</nav>
+<button class="flex items-center gap-2 bg-secondary-container text-on-secondary-container px-6 py-2 rounded-full font-bold active:scale-95 duration-150 transition-all hover:shadow-[0_0_15px_rgba(173,198,255,0.4)]">
+<span class="material-symbols-outlined text-[20px]" data-icon="account_balance_wallet">account_balance_wallet</span>
+            Đăng nhập
+        </button>
+</header>
+<main class="flex-grow pt-24 pb-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+<!-- Hero Section -->
+<section class="flex flex-col md:flex-row items-center gap-12 mb-24">
+<div class="flex-1 space-y-6">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/10 border border-secondary/20 text-secondary">
+<span class="material-symbols-outlined text-sm" data-icon="verified_user">verified_user</span>
+<span class="text-label-mono font-label-mono uppercase tracking-widest">Secured by Sepolia Ethereum</span>
+</div>
+<h1 class="font-display-lg text-display-lg md:leading-tight text-on-background">
+                    BlockCert - Xác thực văn bằng <span class="text-tertiary">phi tập trung</span>
+</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl">
+                    Giải pháp Hybrid đột phá kết hợp sức mạnh bảo mật của Blockchain (On-chain) và sự linh hoạt của dữ liệu tập trung (Off-chain). Đảm bảo tính minh bạch, chống làm giả và xác minh tức thời cho mọi chứng chỉ học thuật.
+                </p>
+<div class="flex flex-wrap gap-4 pt-4">
+<button class="px-8 py-4 bg-secondary text-on-secondary font-bold rounded-xl cyan-glow transition-all hover:-translate-y-1">
+                        Bắt đầu ngay
+                    </button>
+<button class="px-8 py-4 glass-card text-on-surface font-bold rounded-xl transition-all hover:bg-white/10">
+                        Tìm hiểu thêm
+                    </button>
+</div>
+</div>
+<div class="flex-1 relative">
+<div class="glass-floating rounded-2xl p-4 md:p-8 relative overflow-hidden group">
+<div class="scan-line"></div>
+<img class="w-full h-auto rounded-lg shadow-2xl relative z-10 opacity-90 group-hover:opacity-100 transition-opacity" data-alt="A futuristic digital credential dashboard in a dark blue and cyan high-tech style. It features holographic representations of graduation certificates, rotating blockchain nodes in the background, and glowing data streams connecting nodes. The lighting is dominated by a neon cyan glow and deep navy shadows, reflecting a professional and secure atmosphere for an immutable ledger system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-8ygoXeu985citCD-g8cne7izRNaMS_zHDBVBKUH7tVnlDERqE6om9ySfQ4hT0xFIRv8HE7qXM6hIUi-K4ZqWx1SxfpNtXoGaScQvfVwzu6XFYdeKaGNFHPN3KQf1WkP3-Wk3byl93naBDKRGik5DEfwxMigUiy1gkuYs9fmW8rXnGCJh9qjPA-XqvAgNrK8zNIRXBZsz5a_OPnWEk5gJd4r96TrKkiwqm-nu7gt3kIEWlBWUUlOvK0x8AX6nxhGJl3NtSpscXB0"/>
+<div class="absolute -bottom-4 -right-4 w-32 h-32 bg-tertiary/20 blur-3xl rounded-full"></div>
+<div class="absolute -top-4 -left-4 w-32 h-32 bg-secondary/20 blur-3xl rounded-full"></div>
+</div>
+</div>
+</section>
+<!-- Navigation Clusters (Bento Grid) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-24">
+<!-- For Universities -->
+<div class="glass-card p-8 rounded-full flex flex-col gap-6 group hover:border-secondary transition-all cursor-pointer" onclick="window.location.href='nha-truong.html'">
+<div class="w-16 h-16 rounded-2xl bg-secondary/10 flex items-center justify-center group-hover:bg-secondary/20 transition-colors">
+<span class="material-symbols-outlined text-secondary text-4xl" data-icon="school">school</span>
+</div>
+<div class="space-y-2">
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Dành cho Nhà trường</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Phát hành chứng chỉ số vĩnh viễn, quản lý danh sách sinh viên tốt nghiệp trên Ledger bảo mật.</p>
+</div>
+<div class="mt-auto flex items-center text-secondary font-bold gap-2">
+                    Khám phá tính năng <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<!-- For Students -->
+<div class="glass-card p-8 rounded-full flex flex-col gap-6 group hover:border-tertiary transition-all cursor-pointer" onclick="window.location.href='sinh-vien.html'">
+<div class="w-16 h-16 rounded-2xl bg-tertiary/10 flex items-center justify-center group-hover:bg-tertiary/20 transition-colors">
+<span class="material-symbols-outlined text-tertiary text-4xl" data-icon="person">person</span>
+</div>
+<div class="space-y-2">
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Dành cho Sinh viên</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Lưu trữ hồ sơ học tập trọn đời, chia sẻ chứng chỉ đã xác thực với nhà tuyển dụng chỉ bằng 1 click.</p>
+</div>
+<div class="mt-auto flex items-center text-tertiary font-bold gap-2">
+                    Quản lý hồ sơ <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<!-- For Employers -->
+<div class="glass-card p-8 rounded-full flex flex-col gap-6 group hover:border-on-primary-container transition-all cursor-pointer" onclick="window.location.href='nha-tuyen-dung.html'">
+<div class="w-16 h-16 rounded-2xl bg-on-primary-container/10 flex items-center justify-center group-hover:bg-on-primary-container/20 transition-colors">
+<span class="material-symbols-outlined text-on-primary-container text-4xl" data-icon="work">work</span>
+</div>
+<div class="space-y-2">
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Dành cho Nhà tuyển dụng</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Xác minh bằng cấp ứng viên tức thời, loại bỏ rủi ro gian lận hồ sơ trong quá trình tuyển dụng.</p>
+</div>
+<div class="mt-auto flex items-center text-on-primary-container font-bold gap-2">
+                    Xác minh ngay <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+</section>
+<!-- Hybrid Mechanism Explainer -->
+<section class="glass-card rounded-full p-8 md:p-12 mb-24 overflow-hidden relative">
+<div class="absolute top-0 right-0 p-12 opacity-5 pointer-events-none">
+<span class="material-symbols-outlined text-[240px]" data-icon="hub">hub</span>
+</div>
+<div class="max-w-2xl relative z-10">
+<h2 class="font-headline-lg text-headline-lg mb-6">Cơ chế Hybrid On-chain &amp; Off-chain</h2>
+<div class="space-y-8">
+<div class="flex gap-6">
+<div class="flex-shrink-0 w-12 h-12 rounded-full border border-secondary flex items-center justify-center font-label-mono text-secondary">01</div>
+<div>
+<h4 class="font-bold text-on-surface mb-2">Immutable Ledger (On-chain)</h4>
+<p class="text-on-surface-variant font-body-md">Mã Hash (vân tay số) của chứng chỉ được ghi nhận lên Ethereum. Điều này đảm bảo nội dung bằng cấp không thể bị sửa đổi hoặc xóa bỏ.</p>
+</div>
+</div>
+<div class="flex gap-6">
+<div class="flex-shrink-0 w-12 h-12 rounded-full border border-tertiary flex items-center justify-center font-label-mono text-tertiary">02</div>
+<div>
+<h4 class="font-bold text-on-surface mb-2">Privacy Vault (Off-chain)</h4>
+<p class="text-on-surface-variant font-body-md">Dữ liệu cá nhân chi tiết được lưu trữ an toàn trong hệ thống mã hóa riêng tư, chỉ hiển thị khi có sự cho phép của chủ sở hữu bằng cấp.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-8 px-margin-mobile flex flex-col md:flex-row justify-between items-center gap-4 mt-auto bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-white/5">
+<div class="flex items-center gap-2">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-secondary">BlockCert</span>
+<div class="w-1 h-1 bg-on-surface-variant rounded-full"></div>
+<span class="font-label-mono text-label-mono text-on-surface-variant">© 2026 BlockCert | Secured by Sepolia Ethereum</span>
+</div>
+<div class="flex gap-8">
+<a class="font-label-mono text-label-mono text-on-surface-variant hover:text-tertiary transition-opacity duration-200" href="#">Terms</a>
+<a class="font-label-mono text-label-mono text-on-surface-variant hover:text-tertiary transition-opacity duration-200" href="#">Privacy</a>
+<a class="font-label-mono text-label-mono text-on-surface-variant hover:text-tertiary transition-opacity duration-200" href="#">Documentation</a>
+</div>
+</footer>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 w-full flex justify-around items-center h-16 md:hidden px-4 pb-safe bg-surface/80 dark:bg-surface/80 backdrop-blur-2xl border-t border-white/10 z-50 rounded-t-xl shadow-lg">
+<a class="flex flex-col items-center justify-center text-secondary bg-secondary/10 rounded-full p-2 scale-110 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-mono text-label-mono">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 active:bg-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="verified">verified</span>
+<span class="font-label-mono text-label-mono">Issue</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 active:bg-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-label-mono text-label-mono">Profile</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 active:bg-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="qr_code_scanner">qr_code_scanner</span>
+<span class="font-label-mono text-label-mono">Verify</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for smooth scrolling or hover effects
+        document.querySelectorAll('button, a').forEach(elem => {
+            elem.addEventListener('mousedown', () => {
+                elem.classList.add('scale-95');
+            });
+            elem.addEventListener('mouseup', () => {
+                elem.classList.remove('scale-95');
+            });
+            elem.addEventListener('mouseleave', () => {
+                elem.classList.remove('scale-95');
+            });
+        });
+
+        // Simple mouse tracking for card glow effect (desktop)
+        if (window.innerWidth > 768) {
+            document.querySelectorAll('.glass-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    card.style.setProperty('--mouse-x', `${x}px`);
+                    card.style.setProperty('--mouse-y', `${y}px`);
+                });
+            });
+        }
+    </script>
+</body>
+</head>
+
+
+<script>
+const API = '../backend/index.php';
+async function loadStats() {
+  try {
+    const token = sessionStorage.getItem('bc_token');
+    const headers = { 'Content-Type': 'application/json' };
+    if (token) headers['Authorization'] = 'Bearer ' + token;
+    const res = await fetch(API + '/certs/admin/stats', { headers });
+    if (res.ok) {
+      const d = await res.json();
+      document.getElementById('sTotal').textContent  = d.total   ?? '–';
+      document.getElementById('sValid').textContent  = d.valid   ?? '–';
+      document.getElementById('sRevoke').textContent = d.revoked ?? '–';
+    }
+  } catch(e) { console.log('Stats:', e.message); }
+}
+loadStats();
+</script>
+</body>
+</html>

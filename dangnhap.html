@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Blockcert - Hệ thống Xác thực Văn bằng Blockchain</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&amp;family=Work+Sans:wght@400;500&amp;family=Manrope:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.75)), url('https://lh3.googleusercontent.com/aida-public/AB6AXuCuYV23ajKkrxm8EOGCzwp0J_HEYYZHlB-jdFOLzxJhYyqR9XFyv-dKyWWh89HbkYu4UjQnhGMVWeTGGAERxkdTStP6N2m7e3XayxlDJc5_DhjWK4et786trVGQJ1oROEjXv1S70JtwTJLMj73tGo9qlkFbiXqrRQHVXkt5ogmnbZu-mVzxurcoG6xbSbXXHneeOHRWHvlJ86EslolFplsajrjbsmCHQ_zI0Pk90I1rIVyPmjnVb3Hem0yGUp2YsMLG7cCgAfXQHSFn');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .card-blur {
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .ethno-tech-border {
+            border-top: 4px solid #735c00;
+        }
+
+        .text-glow {
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-variant": "#e0e3e5",
+                      "on-primary-fixed-variant": "#8a1b1b",
+                      "tertiary-container": "#424855",
+                      "on-tertiary-fixed-variant": "#414754",
+                      "on-tertiary": "#ffffff",
+                      "tertiary-fixed": "#dde2f3",
+                      "secondary": "#735c00",
+                      "surface-tint": "#ab3430",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed-dim": "#e9c349",
+                      "primary-fixed-dim": "#ffb3ac",
+                      "outline": "#8c716e",
+                      "tertiary-fixed-dim": "#c1c6d7",
+                      "primary-fixed": "#ffdad6",
+                      "surface-container": "#ebeef0",
+                      "primary-container": "#8b1c1c",
+                      "secondary-container": "#fed65b",
+                      "inverse-primary": "#ffb3ac",
+                      "error": "#ba1a1a",
+                      "surface-container-low": "#f1f4f6",
+                      "on-tertiary-fixed": "#161c27",
+                      "on-secondary-container": "#745c00",
+                      "on-secondary": "#ffffff",
+                      "surface-bright": "#f7fafc",
+                      "inverse-surface": "#2d3133",
+                      "error-container": "#ffdad6",
+                      "background": "#f7fafc",
+                      "on-primary": "#ffffff",
+                      "tertiary": "#2c323e",
+                      "surface-container-high": "#e5e9eb",
+                      "on-tertiary-container": "#b1b7c7",
+                      "on-surface": "#181c1e",
+                      "on-error": "#ffffff",
+                      "surface": "#f7fafc",
+                      "inverse-on-surface": "#eef1f3",
+                      "on-surface-variant": "#58413f",
+                      "on-primary-fixed": "#410003",
+                      "primary": "#6a0008",
+                      "surface-dim": "#d7dadc",
+                      "on-secondary-fixed": "#241a00",
+                      "surface-container-highest": "#e0e3e5",
+                      "on-error-container": "#93000a",
+                      "on-background": "#181c1e",
+                      "outline-variant": "#dfbfbc",
+                      "secondary-fixed": "#ffe088",
+                      "on-primary-container": "#ff9b93",
+                      "on-secondary-fixed-variant": "#574500"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "container-max-width": "1280px",
+                      "gutter": "24px",
+                      "margin-desktop": "64px",
+                      "unit": "4px"
+              },
+              "fontFamily": {
+                      "headline-sm": ["Be Vietnam Pro"],
+                      "body-lg": ["Work Sans"],
+                      "headline-md": ["Be Vietnam Pro"],
+                      "headline-lg": ["Be Vietnam Pro"],
+                      "body-md": ["Work Sans"],
+                      "label-bold": ["Manrope"],
+                      "label-sm": ["Manrope"]
+              },
+              "fontSize": {
+                      "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-md": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md hero-bg min-h-screen flex flex-col relative overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 left-0 right-0 z-50 bg-black/20 backdrop-blur-md border-b border-white/10 shadow-sm">
+<div class="max-w-container-max-width mx-auto px-margin-desktop py-4 flex justify-between items-center">
+<div class="flex items-center gap-8">
+<div class="font-headline-md text-headline-md font-bold text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed-dim" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+                    Blockcert
+                </div>
+<div class="hidden md:flex gap-6 items-center">
+<a class="font-label-bold text-label-bold text-primary-fixed-dim border-b-2 border-primary-fixed-dim pb-1 transition-all" href="#">Trang chủ</a>
+<a class="font-label-bold text-label-bold text-white/80 hover:text-white transition-colors" href="#">Tra cứu</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-6 py-2 bg-primary-fixed-dim text-primary font-label-bold text-label-bold rounded transition-all hover:bg-white active:scale-95">
+                    Đăng nhập
+                </button>
+</div>
+</div>
+</nav>
+<!-- Main Content Grid -->
+<main class="flex-grow pt-40 pb-20 px-margin-desktop max-w-container-max-width mx-auto w-full relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center h-full">
+<!-- Left Section: Introduction & Tech Tags -->
+<div class="lg:col-span-7 flex flex-col gap-10 animate-fade-in">
+<div class="space-y-6">
+<h1 class="font-headline-lg text-headline-lg text-white leading-tight text-glow">
+                        Nền tảng Xác thực Văn bằng <br/>
+<span class="text-secondary-fixed">Trường tồn trên Blockchain</span>
+</h1>
+<p class="font-body-lg text-body-lg text-white/90 max-w-xl text-glow">
+                        Blockcert kết hợp tinh hoa văn hóa Việt Nam với công nghệ phi tập trung hiện đại, đảm bảo tính toàn vẹn và không thể thay đổi của mọi chứng chỉ giáo dục.
+                    </p>
+</div>
+<!-- Tech Tags Bento -->
+<div class="flex flex-wrap gap-4">
+<div class="px-5 py-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-lg flex items-center gap-3 hover:bg-white/20 transition-all cursor-default">
+<span class="material-symbols-outlined text-secondary-fixed text-sm">hub</span>
+<span class="font-label-bold text-label-bold text-white">Sepolia Testnet</span>
+</div>
+<div class="px-5 py-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-lg flex items-center gap-3 hover:bg-white/20 transition-all cursor-default">
+<span class="material-symbols-outlined text-secondary-fixed text-sm">cloud_done</span>
+<span class="font-label-bold text-label-bold text-white">IPFS</span>
+</div>
+<div class="px-5 py-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-lg flex items-center gap-3 hover:bg-white/20 transition-all cursor-default">
+<span class="material-symbols-outlined text-secondary-fixed text-sm">enhanced_encryption</span>
+<span class="font-label-bold text-label-bold text-white">SHA-256</span>
+</div>
+<div class="px-5 py-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-lg flex items-center gap-3 hover:bg-white/20 transition-all cursor-default">
+<span class="material-symbols-outlined text-secondary-fixed text-sm">qr_code_2</span>
+<span class="font-label-bold text-label-bold text-white">QR Sharing</span>
+</div>
+</div>
+<!-- Info Box -->
+<div class="p-5 bg-primary/40 backdrop-blur-lg border border-primary-fixed-dim/30 rounded-xl flex items-start gap-4 max-w-md shadow-2xl">
+<span class="material-symbols-outlined text-primary-fixed-dim">info</span>
+<div class="text-white">
+<p class="font-label-bold text-label-bold">Hướng dẫn đăng nhập</p>
+<p class="font-body-md text-body-md opacity-90">Mật khẩu mặc định dành cho sinh viên mới: <span class="font-bold underline text-secondary-fixed">123456</span></p>
+</div>
+</div>
+</div>
+<!-- Right Section: Login Form -->
+<div class="lg:col-span-5 flex justify-center lg:justify-end">
+<div class="w-full max-w-md bg-white/95 backdrop-blur-xl border border-white/20 rounded-2xl shadow-2xl overflow-hidden ethno-tech-border card-blur transform transition-all hover:scale-[1.01]">
+<div class="p-8 space-y-8">
+<div class="text-center">
+<h2 class="font-headline-sm text-headline-sm text-primary">Đăng nhập sinh viên</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-2">Vui lòng nhập thông tin để truy cập văn bằng của bạn</p>
+</div>
+<form class="space-y-6" onsubmit="event.preventDefault();">
+<div class="space-y-2">
+<label class="font-label-bold text-label-bold text-on-surface-variant ml-1" for="mssv">MSSV (Mã số sinh viên)</label>
+<div class="relative group">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline group-focus-within:text-primary transition-colors">badge</span>
+<input class="w-full pl-10 pr-4 py-4 bg-surface-container-low border-b-2 border-outline focus:border-primary focus:ring-0 outline-none transition-all placeholder:text-outline-variant rounded-t-lg" id="mssv" placeholder="Ví dụ: 20123456" type="text"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-bold text-label-bold text-on-surface-variant ml-1" for="password">Mật khẩu</label>
+<div class="relative group">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline group-focus-within:text-primary transition-colors">lock</span>
+<input class="w-full pl-10 pr-12 py-4 bg-surface-container-low border-b-2 border-outline focus:border-primary focus:ring-0 outline-none transition-all placeholder:text-outline-variant rounded-t-lg" id="password" placeholder="••••••••" type="password"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface transition-colors" onclick="togglePassword()" type="button">
+<span class="material-symbols-outlined" id="eye-icon">visibility</span>
+</button>
+</div>
+</div>
+<button class="w-full py-4 bg-primary text-on-primary font-label-bold text-label-bold rounded-xl shadow-lg hover:bg-primary-container hover:text-on-primary-container transition-all active:scale-[0.98] mt-4">
+                                Đăng nhập hệ thống
+                            </button>
+</form>
+<div class="text-center pt-2">
+<a class="font-label-sm text-label-sm text-primary hover:underline transition-all" href="#">
+                                Quên mật khẩu / Tài khoản bị khóa?
+                            </a>
+</div>
+</div>
+<!-- Decorative bottom pattern -->
+<div class="h-1.5 bg-gradient-to-r from-primary via-secondary to-primary opacity-50"></div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Section -->
+<footer class="bg-black/40 backdrop-blur-md border-t border-white/10 relative z-10">
+<div class="max-w-container-max-width mx-auto px-margin-desktop py-12">
+<div class="flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex flex-col items-center md:items-start gap-4">
+<div class="font-headline-sm text-headline-sm text-primary-fixed-dim font-bold">Blockcert</div>
+<div class="flex items-center gap-2 text-white/60 font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">shield</span>
+                        Dữ liệu được mã hóa và lưu trữ trên Blockchain
+                    </div>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="font-label-sm text-label-sm text-white/70 hover:text-primary-fixed-dim hover:underline transition-colors" href="#">Điều khoản</a>
+<a class="font-label-sm text-label-sm text-white/70 hover:text-primary-fixed-dim hover:underline transition-colors" href="#">Bảo mật</a>
+<a class="font-label-sm text-label-sm text-white/70 hover:text-primary-fixed-dim hover:underline transition-colors" href="#">Hướng dẫn</a>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-white/5 text-center">
+<p class="font-label-sm text-label-sm text-white/40">
+                    © 2024 Blockcert. Toàn bộ thông tin được mã hóa và lưu trữ trên Blockchain. Kết tinh từ di sản, bảo mật bởi tương lai.
+                </p>
+</div>
+</div>
+</footer>
+<script>
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const eyeIcon = document.getElementById('eye-icon');
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.textContent = 'visibility_off';
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.textContent = 'visibility';
+            }
+        }
+
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.animate-fade-in').forEach((el, i) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'all 1s cubic-bezier(0.22, 1, 0.36, 1)';
+                setTimeout(() => {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, 150 * i);
+            });
+        });
+    </script>
+</body></html>

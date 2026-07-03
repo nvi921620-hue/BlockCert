@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html class="dark" lang="vi">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>BlockCert | Xác thực văn bằng tức thời</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <script>
+    (function(){
+      function load(url, next) {
+        var s = document.createElement('script');
+        s.src = url; s.crossOrigin = 'anonymous';
+        s.onerror = function(){ if (next) load(next); };
+        document.head.appendChild(s);
+      }
+      load(
+        'https://unpkg.com/jsqr@1.4.0/dist/jsQR.js',
+        'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js'
+      );
+    })();
+    </script>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#00dbe7",
+                        "on-tertiary-container": "#0d0096",
+                        "tertiary-fixed-dim": "#c0c1ff",
+                        "tertiary-container": "#8083ff",
+                        "surface-container": "#191f2f",
+                        "on-primary-fixed": "#001a42",
+                        "on-primary": "#002e6a",
+                        "inverse-primary": "#005ac3",
+                        "surface-variant": "#2e3445",
+                        "on-secondary-fixed-variant": "#004f54",
+                        "on-secondary-container": "#006a70",
+                        "primary-fixed": "#d8e2ff",
+                        "background": "#0c1322",
+                        "surface-container-highest": "#2e3445",
+                        "surface": "#0c1322",
+                        "on-primary-container": "#00285d",
+                        "surface-dim": "#0c1322",
+                        "on-tertiary-fixed-variant": "#2f2ebe",
+                        "error": "#ffb4ab",
+                        "on-background": "#dce2f8",
+                        "secondary-fixed": "#74f5ff",
+                        "on-secondary": "#00363a",
+                        "primary-container": "#4d8eff",
+                        "outline": "#8b90a0",
+                        "on-tertiary-fixed": "#07006c",
+                        "tertiary-fixed": "#e1e0ff",
+                        "primary-fixed-dim": "#aec6ff",
+                        "inverse-surface": "#dce2f8",
+                        "surface-tint": "#aec6ff",
+                        "on-error": "#690005",
+                        "secondary": "#ddfcff",
+                        "surface-container-low": "#151b2b",
+                        "on-surface": "#dce2f8",
+                        "tertiary": "#c0c1ff",
+                        "inverse-on-surface": "#2a3041",
+                        "outline-variant": "#414754",
+                        "error-container": "#93000a",
+                        "surface-container-lowest": "#070e1d",
+                        "surface-bright": "#32394a",
+                        "surface-container-high": "#232a3a",
+                        "on-secondary-fixed": "#002022",
+                        "on-primary-fixed-variant": "#004395",
+                        "on-error-container": "#ffdad6",
+                        "primary": "#aec6ff",
+                        "on-surface-variant": "#c1c6d7",
+                        "secondary-container": "#00f1fe",
+                        "on-tertiary": "#1000a9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "12px",
+                        "xl": "24px",
+                        "2xl": "32px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "gutter": "16px",
+                        "2xl": "48px",
+                        "base": "4px",
+                        "margin-mobile": "20px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "margin-desktop": "40px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-sm": ["Plus Jakarta Sans"],
+                        "title-md": ["Plus Jakarta Sans"],
+                        "label-md": ["JetBrains Mono"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-xl": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "800"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0c1322;
+            color: #dce2f8;
+            overflow-x: hidden;
+            min-height: max(884px, 100dvh);
+        }
+
+        /* Animated Mesh Gradient Background */
+        .mesh-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: 
+                radial-gradient(at 0% 0%, rgba(43, 128, 255, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(0, 241, 254, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(128, 131, 255, 0.1) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(174, 198, 255, 0.1) 0px, transparent 50%);
+            animation: mesh-shift 20s ease infinite alternate;
+        }
+
+        @keyframes mesh-shift {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        #particles-js {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-panel:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(174, 198, 255, 0.3);
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 12px 40px 0 rgba(43, 128, 255, 0.15);
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .shimmer-btn {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shimmer-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.2) 50%,
+                transparent 100%
+            );
+            animation: shimmer 3s infinite;
+        }
+
+        .input-glow-focus:focus-within {
+            box-shadow: 0 0 20px rgba(174, 198, 255, 0.2);
+            border-color: rgba(174, 198, 255, 0.4);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .super-ellipse {
+            border-radius: 2rem;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+
+        #toast { position: fixed; bottom: 28px; right: 28px; z-index: 999; display: flex; flex-direction: column; gap: 9px; }
+        .toast-item { padding: 12px 16px; border-radius: 10px; font-size: .83rem; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,0.4); animation: ti .3s ease; display: flex; align-items: center; gap: 8px; min-width: 240px; }
+        .toast-ok { background: rgba(16,185,129,0.13); border: 1px solid rgba(16,185,129,0.35); color: #34d399; }
+        .toast-err { background: rgba(239,68,68,0.13); border: 1px solid rgba(239,68,68,0.35); color: #f87171; }
+        .toast-info { background: rgba(174,198,255,0.1); border: 1px solid rgba(174,198,255,0.25); color: #aec6ff; }
+        @keyframes ti { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: translateX(0); } }
+        
+        .ga { color: #34d399; font-weight: 700; } .gb { color: #6ee7b7; font-weight: 600; } .gc { color: #aec6ff; } .gd { color: #8b90a0; }
+        #uploadZone.drag-over { border-color: #aec6ff; background: rgba(174,198,255,0.05); }
+
+        /* Custom states mapping */
+        .vr-ok { border-color: rgba(16,185,129,0.35); background: rgba(16,185,129,0.03); }
+        .vr-rev { border-color: rgba(239,68,68,0.35); background: rgba(239,68,68,0.03); }
+        .vr-mismatch { border-color: rgba(245,158,11,0.35); background: rgba(245,158,11,0.03); }
+        
+        /* Layout overrides for sub-components inside grids */
+        .cf-page { animation: fadeInUp 0.4s ease forwards; }
+    </style>
+</head>
+<body class="font-body-lg text-body-lg selection:bg-primary selection:text-on-primary">
+<div class="mesh-gradient"></div>
+<canvas id="particles-js"></canvas>
+<div id="toast"></div>
+
+<header class="fixed top-0 left-0 w-full z-50 flex justify-center items-center py-6 px-margin-mobile md:px-margin-desktop bg-transparent reveal">
+    <div class="max-w-[1440px] w-full flex justify-between items-center">
+        <div class="flex items-center gap-4">
+            <a class="flex items-center gap-2 px-4 py-2 rounded-full glass-panel text-on-surface-variant hover:text-secondary transition-colors text-label-md font-label-md" href="index.html">
+                <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                Trang chủ
+            </a>
+            <div class="flex items-center gap-2 ml-4">
+                <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">shield</span>
+                <h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg font-bold text-primary tracking-tighter">BlockCert</h1>
+            </div>
+        </div>
+        <div class="hidden md:flex items-center gap-6">
+            <a class="px-5 py-2 rounded-full bg-surface-container-highest/50 border border-outline-variant/30 text-secondary-fixed-dim hover:bg-secondary-fixed-dim/20 hover:scale-105 transition-all flex items-center gap-2 font-label-md text-label-md" href="#">
+                <span class="material-symbols-outlined text-[16px]">search</span>
+                NHÀ TUYỂN DỤNG
+            </a>
+            <span class="text-outline font-body-sm text-body-sm">Không cần đăng nhập · Xác thực công khai</span>
+        </div>
+    </div>
+</header>
+
+<main class="min-h-screen pt-32 pb-24 flex flex-col items-center justify-center px-margin-mobile">
+    <section class="max-w-4xl w-full text-center mb-16 space-y-8">
+        <div class="space-y-4 reveal delay-1">
+            <h2 class="font-headline-xl text-headline-xl text-on-surface leading-tight">
+                Xác thực văn bằng<br/>
+                <span class="bg-gradient-to-r from-primary via-secondary-container to-secondary-fixed-dim bg-clip-text text-transparent">tức thời & minh bạch</span>
+            </h2>
+            <p class="max-w-2xl mx-auto text-on-surface-variant font-body-lg text-body-lg">
+                Nhập mã văn bằng để đối soát dữ liệu từ MySQL/IPFS với bằng chứng bất biến trên 
+                <span class="text-primary font-bold">Sepolia Blockchain</span>. Không cần đăng nhập.
+            </p>
+        </div>
+        
+        <div class="glass-panel p-2 md:p-3 super-ellipse flex flex-col md:flex-row items-stretch gap-3 max-w-3xl mx-auto reveal delay-2 input-glow-focus">
+            <div class="flex-1 relative">
+                <input id="searchId" class="w-full h-14 px-6 rounded-2xl bg-white/5 border-none focus:ring-2 focus:ring-primary/50 text-on-surface placeholder:text-outline transition-all" placeholder="Nhập mã văn bằng (DHKG-...) hoặc MSSV sinh viên" type="text" autocomplete="off"/>
+            </div>
+            <div class="flex flex-col md:flex-row gap-3">
+                <button id="btnSearch" onclick="doVerify()" class="h-14 px-8 rounded-2xl bg-primary text-on-primary font-bold flex items-center justify-center gap-2 shimmer-btn transition-all active:scale-95 hover:brightness-110">
+                    <span class="material-symbols-outlined">verified</span>
+                    Xác thực
+                </button>
+                <button class="btn-qr-scan h-14 px-8 rounded-2xl bg-surface-container-highest border border-outline-variant/30 text-on-surface font-bold flex items-center justify-center gap-2 hover:bg-surface-bright transition-all active:scale-95" onclick="openScanner()" title="Quét mã QR từ sinh viên">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h2v2h-2z"/><path d="M18 14h3"/><path d="M14 18h2"/><path d="M18 18h3"/><path d="M18 21v-3"/></svg>
+                    Quét QR
+                </button>
+            </div>
+        </div>
+        <p class="text-outline font-body-sm text-body-sm flex items-center justify-center gap-2 reveal delay-3">
+            <span class="material-symbols-outlined text-secondary-fixed-dim text-[18px]">lightbulb</span>
+            Quét mã QR từ sinh viên hoặc nhập mã văn bằng · Không cần tài khoản
+        </p>
+    </section>
+
+    <section id="resultArea" class="max-w-[1140px] w-full">
+        <div class="w-full grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="glass-panel p-8 super-ellipse space-y-6 flex flex-col justify-between order-2 md:order-1 reveal delay-1">
+                <div class="space-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-[32px]">hub</span>
+                    </div>
+                    <h3 class="font-title-md text-title-md text-on-surface">Sepolia Network</h3>
+                    <p class="text-on-surface-variant font-body-sm text-body-sm">Trạng thái mạng lưới hiện tại đang ổn định với thời gian xác thực trung bình &lt; 3 giây.</p>
+                </div>
+                <div class="pt-4 border-t border-outline-variant/30 flex items-center justify-between">
+                    <span class="text-secondary-fixed-dim font-label-md text-label-md uppercase tracking-widest">Active Node</span>
+                    <div class="flex items-center gap-2">
+                        <div class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></div>
+                        <span class="text-outline font-label-md text-label-md">0x892...f21</span>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-panel p-8 super-ellipse flex flex-col items-center justify-center text-center space-y-6 order-1 md:order-2 col-span-1 md:col-span-1 bg-gradient-to-b from-white/[0.08] to-transparent reveal">
+                <div class="relative w-32 h-32 flex items-center justify-center">
+                    <div class="absolute inset-0 bg-primary/20 blur-2xl rounded-full"></div>
+                    <img alt="Blockchain Visualization" class="w-24 h-24 object-cover rounded-3xl animate-float relative z-10 border border-white/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbVsgaS99vPvAqXA1CtwUG6qdcjAVT1MzN2jD1qcqezC2YaORp6zQySKuZet12xLW4fZdNA0HFXWJCPsS6V7eAS4ASkqeKw6qjmqZHzI4uWtNSIWsEl90B0IGDconjVvwPe0FHyyjZJKCzizFSrGUZH4_8ay4CNkUN7njLjIOCPxM6ShETtnR8OV4HM2DN_fs8kQnPmdZU56nalX3jtOPLJfDS0bUIC-12K4Wuw5NJLvg8ldispmyMmCmiMo3_h3NAaUq5a6t0qa9i"/>
+                </div>
+                <div class="space-y-2">
+                    <h3 class="font-title-md text-title-md text-on-surface">Sẵn sàng xác thực</h3>
+                    <p class="text-on-surface-variant font-body-sm text-body-sm">Nhập mã văn bằng hoặc dán URL từ mã QR để kiểm tra tính hợp lệ trên Sepolia Blockchain</p>
+                </div>
+            </div>
+            <div class="glass-panel p-8 super-ellipse space-y-6 flex flex-col justify-between order-3 reveal delay-2">
+                <div class="space-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-secondary-container/20 flex items-center justify-center text-secondary-container">
+                        <span class="material-symbols-outlined text-[32px]">verified_user</span>
+                    </div>
+                    <h3 class="font-title-md text-title-md text-on-surface">Bảo mật đa tầng</h3>
+                    <p class="text-on-surface-variant font-body-sm text-body-sm">Kết hợp mã hóa AES-256 với cơ chế băm SHA-256 để đảm bảo tính toàn vẹn tuyệt đối cho dữ liệu.</p>
+                </div>
+                <div class="flex -space-x-3">
+                    <div class="w-10 h-10 rounded-full border-2 border-background bg-surface-variant flex items-center justify-center text-[10px] font-bold hover:z-10 hover:scale-110 transition-transform cursor-default">100%</div>
+                    <div class="w-10 h-10 rounded-full border-2 border-background bg-primary-container/40 flex items-center justify-center text-[10px] font-bold hover:z-10 hover:scale-110 transition-transform cursor-default">IPFS</div>
+                    <div class="w-10 h-10 rounded-full border-2 border-background bg-secondary-fixed-dim/40 flex items-center justify-center text-[10px] font-bold hover:z-10 hover:scale-110 transition-transform cursor-default">SQL</div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="fixed bottom-0 left-0 w-full z-40 flex flex-col md:flex-row justify-center items-center gap-4 py-8 px-margin-mobile bg-transparent reveal delay-3">
+    <span class="text-outline font-body-sm text-body-sm">© 2026 BlockCert. Secure Admin Terminal.</span>
+    <div class="flex gap-6">
+        <a class="text-outline hover:text-primary transition-colors font-body-sm text-body-sm" href="#">Security Policy</a>
+        <a class="text-outline hover:text-primary transition-colors font-body-sm text-body-sm" href="#">Terms of Service</a>
+        <a class="text-outline hover:text-primary transition-colors font-body-sm text-body-sm" href="#">Support</a>
+    </div>
+</footer>
+
+<div id="qrModal" class="fixed inset-0 z-[150] bg-background/80 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="glass-panel w-full max-w-md rounded-3xl overflow-hidden shadow-2xl bg-surface-container border border-white/10 flex flex-col max-h-[90vh]">
+        <div class="p-5 border-b border-outline-variant/30 flex justify-between items-center bg-white/[0.01]">
+            <h3 class="font-title-md text-sm font-bold text-primary flex items-center gap-2">
+                <span class="material-symbols-outlined">photo_camera</span> Quét mã QR sinh viên
+            </h3>
+            <button onclick="closeScanner()" class="text-on-surface-variant hover:text-white transition-colors text-sm font-bold p-1">✕ Đóng</button>
+        </div>
+        
+        <div class="p-3 bg-black/20 flex gap-2 border-b border-outline-variant/10">
+            <button id="tabCamera" onclick="switchTab('camera')" class="flex-1 py-2 text-center text-xs font-bold rounded-xl transition-all">📷 Camera trực tiếp</button>
+            <button id="tabUpload" onclick="switchTab('upload')" class="flex-1 py-2 text-center text-xs font-bold rounded-xl transition-all text-outline">🖼 Tải ảnh QR lên</button>
+        </div>
+
+        <div class="p-5 overflow-y-auto space-y-4">
+            <div id="panelCamera" class="space-y-3">
+                <p class="text-xs text-on-surface-variant">Hướng camera vào mã QR của sinh viên. Hệ thống tự nhận diện.</p>
+                <div class="relative w-full aspect-square bg-black rounded-2xl overflow-hidden border border-white/5 shadow-2xl">
+                    <video id="qrVideo" class="w-full h-full object-cover" playsinline autoplay muted></video>
+                    <canvas id="qrCanvas" class="hidden"></canvas>
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <div class="w-48 h-48 border-2 border-primary/30 rounded-2xl relative shadow-[0_0_0_9999px_rgba(0,0,0,0.5)]">
+                            <div class="absolute -top-0.5 -left-0.5 w-5 h-5 border-t-4 border-l-4 border-primary rounded-tl"></div>
+                            <div class="absolute -top-0.5 -right-0.5 w-5 h-5 border-t-4 border-r-4 border-primary rounded-tr"></div>
+                            <div class="absolute -bottom-0.5 -left-0.5 w-5 h-5 border-b-4 border-l-4 border-primary rounded-bl"></div>
+                            <div class="absolute -bottom-0.5 -right-0.5 w-5 h-5 border-b-4 border-r-4 border-primary rounded-br"></div>
+                        </div>
+                    </div>
+                </div>
+                <div id="camError" class="hidden p-3 rounded-xl bg-error/10 border border-error/20 text-error text-xs text-center"></div>
+            </div>
+
+            <div id="panelUpload" class="hidden space-y-3">
+                <p class="text-xs text-on-surface-variant">Chọn hoặc kéo thả ảnh chụp mã QR. Hỗ trợ JPG, PNG, WebP.</p>
+                <label id="uploadZone" class="flex flex-col items-center justify-center gap-3 border-2 border-dashed border-outline-variant/50 bg-white/[0.01] hover:bg-white/[0.03] rounded-2xl p-8 cursor-pointer text-center transition-all">
+                    <span class="material-symbols-outlined text-4xl text-primary/70">cloud_upload</span>
+                    <div class="text-xs font-bold text-primary">Nhấp chọn hình ảnh mã QR</div>
+                    <div class="text-[11px] text-on-surface-variant/50">Hoặc kéo thả tập tin vào khu vực này</div>
+                    <input type="file" id="qrFileInput" accept="image/*" class="hidden">
+                </label>
+                <div id="uploadPreview" class="hidden p-2 rounded-xl bg-black/20 text-center border border-outline-variant/20">
+                    <img id="previewImg" class="max-h-36 mx-auto rounded-lg">
+                    <div id="previewName" class="mt-1.5 text-[11px] font-mono text-on-surface-variant truncate"></div>
+                </div>
+            </div>
+
+            <div id="qrStatus" class="hidden p-3 rounded-xl text-xs font-semibold text-center"></div>
+        </div>
+    </div>
+</div>
+
+<div id="v2Modal" class="fixed inset-0 z-[200] bg-background/90 backdrop-blur-xl hidden items-center justify-center p-4">
+    <div class="glass-panel w-full max-w-xl rounded-3xl overflow-hidden shadow-2xl bg-surface-container border border-white/10 flex flex-col max-h-[92vh]">
+        <div class="p-4 border-b border-outline-variant/30 flex justify-between items-center bg-white/[0.01]">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                <span class="material-symbols-outlined text-secondary-fixed-dim">lock_open</span> Xem ảnh scan văn bằng gốc
+            </h3>
+            <button onclick="closeV2Modal()" class="text-on-surface-variant hover:text-white transition-colors">✕</button>
+        </div>
+
+        <div class="p-3 bg-black/20 flex items-center justify-between text-[11px] font-mono border-b border-outline-variant/10 px-6 text-on-surface-variant/60">
+            <div id="stepInd1" class="flex items-center gap-1"><span class="w-4 h-4 rounded-full border border-current flex items-center justify-center text-[9px]">1</span> Tìm văn bằng</div>
+            <div id="stepLine1" class="flex-1 h-px mx-3 bg-outline-variant/20"></div>
+            <div id="stepInd2" class="flex items-center gap-1"><span class="w-4 h-4 rounded-full border border-current flex items-center justify-center text-[9px]">2</span> Xác nhận danh tính</div>
+            <div id="stepLine2" class="flex-1 h-px mx-3 bg-outline-variant/20"></div>
+            <div id="stepInd3" class="flex items-center gap-1"><span class="w-4 h-4 rounded-full border border-current flex items-center justify-center text-[9px]">3</span> Xem ảnh gốc</div>
+        </div>
+
+        <div class="p-6 overflow-y-auto space-y-4 flex-1">
+            <div id="v2Panel1" class="space-y-3 hidden">
+                <p class="text-xs text-on-surface-variant leading-relaxed">Bạn đã xem thông tin văn bằng. Để xem <strong class="text-white">ảnh scan gốc</strong>, cần xác thực thêm 1 bước bảo mật.<br>Nhập lại <strong class="text-white">mã số sinh viên</strong> để xác nhận danh tính.</p>
+                <div id="v2Alert1" class="v2-alert hidden p-3 rounded-xl bg-error/10 border border-error/20 text-error text-xs"></div>
+                <div class="space-y-1">
+                    <label class="text-xs text-on-surface-variant">Mã số sinh viên (MSSV) *</label>
+                    <input id="v2Mssv" type="text" class="w-full h-11 px-4 rounded-xl bg-white/5 border border-outline-variant/40 text-sm text-white focus:ring-1 focus:ring-primary" placeholder="VD: 2151060001" autocomplete="off" onkeydown="if(event.key==='Enter') v2NextStep()"/>
+                    <div class="text-[11px] text-outline">Nhập MSSV của sinh viên ghi trên văn bằng vừa tra cứu</div>
+                </div>
+            </div>
+
+            <div id="v2Panel2" class="hidden space-y-4">
+                <div id="v2PreviewBadge" class="hidden p-3 rounded-xl bg-white/[0.01] border border-outline-variant/20 flex items-center gap-3">
+                    <div id="v2PreviewAvatar" class="w-10 h-10 rounded-xl bg-primary text-on-primary font-bold flex items-center justify-center text-xs">?</div>
+                    <div class="truncate text-xs">
+                        <div id="v2PreviewName" class="font-bold text-white truncate">-</div>
+                        <div id="v2PreviewSub" class="text-[10px] text-on-surface-variant truncate">-</div>
+                    </div>
+                </div>
+                <p class="text-xs text-on-surface-variant"><strong class="text-white">Lớp 2:</strong> Xác nhận thông tin trên văn bằng để chứng minh bạn có quyền xem. Thông tin phải khớp với dữ liệu được lưu trên blockchain.</p>
+                <div id="v2Alert2" class="v2-alert hidden p-3 rounded-xl bg-error/10 border border-error/20 text-error text-xs"></div>
+                <div class="space-y-3">
+                    <div class="space-y-1">
+                        <label class="text-xs text-on-surface-variant">Họ và tên sinh viên *</label>
+                        <input id="v2HoTen" type="text" class="w-full h-11 px-4 rounded-xl bg-white/5 border border-outline-variant/40 text-sm text-white" placeholder="VD: Nguyễn Văn An" autocomplete="off"/>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <label class="text-xs text-on-surface-variant">Mã số văn bằng *</label>
+                            <input id="v2CertId" type="text" class="w-full h-11 px-4 rounded-xl bg-white/5 border border-outline-variant/40 text-sm text-white uppercase" placeholder="VD: DHKG-2025-00001" autocomplete="off"/>
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-xs text-on-surface-variant">Ngày cấp văn bằng *</label>
+                            <input id="v2NgayCap" type="date" class="w-full h-11 px-4 rounded-xl bg-white/5 border border-outline-variant/40 text-sm text-white text-scheme-dark"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-[11px] text-outline">⚡ Thông tin được đối chiếu với dữ liệu trên Sepolia Blockchain – không thể làm giả</div>
+            </div>
+
+            <div id="v2Panel3" class="hidden">
+                <div id="v2ScanContent" class="w-full"></div>
+            </div>
+        </div>
+
+        <div class="p-4 bg-black/10 border-t border-outline-variant/30 flex justify-between items-center gap-2">
+            <button id="v2BtnBack" onclick="v2GoBack()" class="px-4 h-10 rounded-xl border border-outline-variant hover:bg-white/5 text-xs text-white hidden">← Quay lại</button>
+            <div class="flex-1"></div>
+            <button id="v2BtnNext" onclick="v2NextStep()" class="px-5 h-10 rounded-xl bg-primary text-on-primary font-bold text-xs shadow-lg shadow-primary/10 transition-all disabled:opacity-40">Tiếp theo →</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const BACKEND = 'http://localhost/vi/index.php';
+
+// ── AUTO-DETECT từ URL query ────────────────────────────────
+(function() {
+  const params = new URLSearchParams(window.location.search);
+  const mssv = params.get('mssv');
+  if (mssv) {
+    document.getElementById('searchId').value = mssv;
+    doVerify();
+    return;
+  }
+  const id = params.get('id');
+  if (id) { document.getElementById('searchId').value = id; doVerify(); }
+})();
+
+// ── VERIFY ─────────────────────────────────────────────────
+async function doVerify() {
+  const rawId = document.getElementById('searchId').value.trim();
+  if (!rawId) { showToast('Vui lòng nhập mã văn bằng hoặc MSSV', 'err'); return; }
+
+  const btn = document.getElementById('btnSearch');
+  btn.disabled = true; btn.innerHTML = `<span class="material-symbols-outlined animate-spin text-[16px] inline-block align-middle mr-1">progress_activity</span> Đang đối soát...`;
+  showResult('loading');
+
+  try {
+    const res = await fetch(BACKEND + '/certs/verify/' + encodeURIComponent(rawId));
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      showResult('not-found', { id: rawId, error: data.error || 'Không tìm thấy văn bằng' });
+      return;
+    }
+    showResult('found', data);
+  } catch(e) {
+    showResult('error', { error: e.message });
+  } finally {
+    btn.disabled = false; btn.innerHTML = `🔍 Xác thực`;
+  }
+}
+document.getElementById('searchId').addEventListener('keydown', e => { if(e.key==='Enter') doVerify(); });
+
+
+// ── RENDER RESULT ──────────────────────────────────────────
+function showResult(type, data = {}) {
+  const area = document.getElementById('resultArea');
+  if (type === 'loading') {
+    area.innerHTML = `
+        <div class="glass-panel p-12 super-ellipse text-center space-y-4 w-full">
+            <span class="material-symbols-outlined text-4xl text-primary animate-spin">sync</span>
+            <h3 class="font-title-md text-white font-bold">Đang đối soát Blockchain...</h3>
+            <p class="text-xs text-on-surface-variant">Đang truy vấn Sepolia Testnet · Vui lòng chờ</p>
+        </div>`;
+    return;
+  }
+  if (type === 'not-found' || type === 'error') {
+    area.innerHTML = `
+        <div class="w-full space-y-4 class-panel border border-outline-variant/30 rounded-2xl p-6 bg-surface-container-low text-left">
+          <div class="flex items-center gap-3 border-b border-outline-variant/20 pb-4">
+            <div class="w-10 h-10 rounded-xl bg-error/10 flex items-center justify-center text-error font-bold text-xl">❓</div>
+            <div>
+                <div class="text-base font-bold text-white">Không tìm thấy văn bằng</div>
+                <div class="text-xs text-error">${data.error||'Mã văn bằng không tồn tại trong hệ thống'}</div>
+            </div>
+          </div>
+          <div class="text-xs text-on-surface-variant space-y-1.5 pl-4 border-l border-outline-variant/30">
+            <p>• Kiểm tra lại mã văn bằng (VD: <strong>DHKG-2025-00001</strong> hoặc MSSV sinh viên)</p>
+            <p style="margin-top:8px">• Văn bằng có thể chưa được cấp hoặc mã không đúng định dạng</p>
+            <p style="margin-top:8px">• Nếu nhận từ mã QR, đảm bảo quét đúng mã</p>
+          </div>
+        </div>`;
+    return;
+  }
+
+  const c    = data.cert || {};
+  const bv  = data.blockchainVerify || {};
+  const isOk    = data.valid && c.tinh_trang === 'hop-le';
+  const isRevok = c.tinh_trang === 'thu-hoi';
+  const hashMatch = bv.match === true;
+  const hashFail  = bv.match === false;
+  const hashWarn  = bv.match === null; // offline
+
+  let headerClass, statusIcon, statusMsg;
+  if (isRevok) {
+    headerClass = 'vr-rev'; statusIcon = '🚫';
+    statusMsg   = 'Văn bằng đã bị THU HỒI – Không còn giá trị pháp lý';
+  } else if (hashFail) {
+    headerClass = 'vr-mismatch'; statusIcon = '⚠️';
+    statusMsg   = 'CẢNH BÁO: Dữ liệu không khớp Blockchain – Có thể bị giả mạo';
+  } else if (isOk && (hashMatch || hashWarn)) {
+    headerClass = 'vr-ok'; statusIcon = '✅';
+    statusMsg   = hashWarn ? 'Văn bằng HỢP LỆ – Đã xác thực trong hệ thống (Blockchain offline)' : 'Văn bằng HỢP LỆ – Dữ liệu khớp với Sepolia Blockchain ✓';
+  } else {
+    headerClass = ''; statusIcon = '❓';
+    statusMsg   = 'Không xác định được trạng thái';
+  }
+
+  const fmtDate = d => { if(!d) return'–'; const[y,m,dd]=String(d).slice(0,10).split('-'); return `${dd}/${m}/${y}`; };
+  const grCls   = xl => xl==='A+'?'ga':xl==='A'?'gb':xl?.startsWith('B')?'gc':'gd';
+  const aColor  = a  => ({CREATE:'#10b981',UPDATE:'#3b82f6',REVOKE:'#ef4444',RESTORE:'#f59e0b'}[a]||'#94a3b8');
+  const aLabel  = a  => ({CREATE:'Cấp mới',UPDATE:'Cập nhật',REVOKE:'Thu hồi',RESTORE:'Khôi phục'}[a]||a);
+
+  const grades  = data.grades  || [];
+  const chain   = data.chain   || [];
+
+  const initials = (c.ho_ten||'?').split(' ').map(w=>w[0]).slice(-2).join('').toUpperCase();
+
+  area.innerHTML = `<div class="cf-page w-full space-y-6">
+
+    <div class="glass-panel p-5 super-ellipse flex flex-col sm:flex-row justify-between items-center gap-4 text-left">
+      <div class="flex items-center gap-4 w-full sm:w-auto">
+        <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-primary to-blue-600 text-on-primary font-black text-sm flex items-center justify-center shadow-md">${initials}</div>
+        <div class="truncate">
+          <h3 class="text-base font-bold text-white">${c.ho_ten||c.hoTen||'–'}</h3>
+          <p class="text-xs text-on-surface-variant/70 space-x-4 mt-0.5">
+            <span>🆔 MSSV: ${c.mssv||'–'}</span>
+            <span>📋 Mã VB: ${c.id||c.cert_id||c.ma_vb||'–'}</span>
+          </p>
+        </div>
+      </div>
+      <a href="${c.ipfs_url||data.ipfsUrl||'#'}" target="_blank" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-white/5 border border-outline-variant/30 text-center text-xs font-bold text-primary hover:bg-white/10 transition-colors">
+        Mở tệp IPFS ↗
+      </a>
+    </div>
+
+    <div class="p-4 border rounded-2xl flex flex-col sm:flex-row items-start sm:items-center gap-3 text-xs font-bold ${headerClass}">
+      <span class="text-[18px]">${statusIcon}</span>
+      <span class="flex-1 text-left">${statusMsg}</span>
+      <span class="text-[10px] opacity-50 font-normal">Kiểm tra lúc ${new Date().toLocaleTimeString('vi-VN')}</span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+
+      <div class="glass-panel super-ellipse overflow-hidden flex flex-col text-left">
+        <div class="flex items-center justify-between p-4 border-b border-outline-variant/20">
+          <div class="flex items-center gap-2 text-primary font-bold text-xs">
+            <span class="material-symbols-outlined text-sm">badge</span> Thông tin văn bằng
+          </div>
+        </div>
+        <div class="p-5 space-y-4 text-xs">
+          <div class="cf-field">
+            <div class="text-on-surface-variant/60 block text-[10px] uppercase mb-1">Mã văn bằng</div>
+            <div class="p-2.5 rounded bg-black/30 text-primary font-mono font-bold border border-outline-variant/10">${c.id||c.cert_id||c.ma_vb||c.so_hieu||data.certId||'–'}</div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="cf-field">
+              <div class="text-on-surface-variant/60 block text-[10px] uppercase mb-1">Ngày cấp</div>
+              <div class="p-2 rounded bg-black/20 text-white">${fmtDate(c.ngay_cap||c.ngay_cap_vb)}</div>
+            </div>
+            <div class="cf-field">
+              <div class="text-on-surface-variant/60 block text-[10px] uppercase mb-1">Năm tốt nghiệp</div>
+              <div class="p-2 rounded bg-black/20 text-white">${c.nam_tot_nghiep||c.nam_cap||(c.ngay_cap ? fmtDate(c.ngay_cap).split('/')[2] : '–')}</div>
+            </div>
+          </div>
+          <div class="cf-field">
+            <div class="text-on-surface-variant/60 block text-[10px] uppercase mb-1">Hệ đào tạo</div>
+            <div class="p-2 rounded bg-black/20 text-white">${c.he||c.he_dao_tao||'–'}</div>
+          </div>
+          <div class="cf-field">
+            <div class="text-on-surface-variant/60 block text-[10px] uppercase mb-1">Trạng thái</div>
+            <div class="inline-block px-3 py-1 rounded-full text-[11px] font-bold ${isOk?'bg-emerald-500/10 text-emerald-400':isRevok?'bg-error/10 text-error':'bg-amber-500/10 text-amber-400'}">
+              ${isOk?'✓ Hợp lệ':isRevok?'✗ Thu hồi':'⚠ Chưa xác định'}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-panel super-ellipse overflow-hidden flex flex-col text-left">
+        <div class="flex items-center justify-between p-4 border-b border-outline-variant/20">
+          <div class="flex items-center gap-2 text-primary font-bold text-xs">
+            <span class="material-symbols-outlined text-sm">school</span> Thông tin học vấn
+          </div>
+        </div>
+        <div class="p-5 space-y-4 text-xs">
+          <div class="cf-field">
+            <div class="text-on-surface-variant/60 block text-[10px] uppercase mb-1">Họ và tên sinh viên</div>
+            <div class="p-2 rounded bg-black/20 text-white font-bold">${c.ho_ten||c.hoTen||'–'}</div>
+          </div>
+          <div class="cf-field">
+            <div class="text-on-surface-variant/60 block text-[10px] uppercase mb-1">Trường / Cơ sở đào tạo</div>
+            <div class="p-2 rounded bg-black/20 text-white">${c.truong||c.ten_truong||c.co_so||c.school||data.truong||'Đại học Kiên Giang'}</div>
+          </div>
+          <div class="cf-field">
+            <div class="text-on-surface-variant/60 block text-[10px] uppercase mb-1">Ngành đào tạo</div>
+            <div class="p-2 rounded bg-black/20 text-white">${c.nganh||c.ten_nganh||'–'}</div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="cf-field">
+              <div class="text-on-surface-variant/60 block text-[10px] uppercase mb-1">Xếp loại tốt nghiệp</div>
+              <div class="p-2 rounded bg-black/20 text-amber-400 font-bold">${c.xep_loai||c.xepLoai||'–'}</div>
+            </div>
+            <div class="cf-field">
+              <div class="text-on-surface-variant/60 block text-[10px] uppercase mb-1">ĐTBTL / GPA</div>
+              <div class="p-2 rounded bg-primary/10 border border-primary/20 text-primary font-mono text-center font-bold">${c.dtbtl||'–'} / 4.00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-panel super-ellipse overflow-hidden flex flex-col text-left md:col-span-2">
+        <div class="flex items-center justify-between p-4 border-b border-outline-variant/20">
+          <div class="flex items-center gap-2 text-primary font-bold text-xs">
+            <span class="material-symbols-outlined text-sm">fingerprint</span> Kiểm tra tính toàn vẹn chuỗi (Audit Ledger)
+          </div>
+        </div>
+        <div class="p-5 space-y-3 text-xs font-mono">
+          <div class="flex flex-col sm:flex-row justify-between sm:items-center p-2 rounded bg-black/30 border border-outline-variant/10 text-[11px] gap-2">
+            <span class="text-on-surface-variant font-sans">Trạng thái đối soát:</span>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold ${hashMatch?'bg-emerald-500/10 text-emerald-400':'bg-amber-500/10 text-amber-400'}">${bv.reason||'–'}</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[10px]">
+            <div class="p-2 bg-black/20 rounded border border-outline-variant/10 overflow-x-auto">
+              <span class="text-on-surface-variant font-sans block mb-0.5">Hash CSDL cục bộ (MySQL)</span>
+              <span class="break-all text-on-surface-variant">${bv.localHash||'–'}</span>
+            </div>
+            <div class="p-2 bg-black/20 rounded border border-outline-variant/10 overflow-x-auto">
+              <span class="text-primary font-sans block mb-0.5">Chữ ký phân tán On-chain</span>
+              <span class="break-all text-primary ${hashMatch?'text-emerald-400':hashFail?'text-error':''}">${bv.onChainHash||'–'}</span>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row justify-between sm:items-center text-sans pt-1 gap-2 font-sans">
+            <div><span class="text-outline text-[11px]">Mạng lưới liên kết:</span> <span class="text-white font-medium ml-1">${bv.network||'Sepolia Testnet'}</span></div>
+            <div class="flex gap-4 text-[11px]">
+               <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full border border-outline flex items-center justify-center"><span class="w-1.5 h-1.5 rounded-full ${hashMatch?'bg-primary':'bg-transparent'}"></span></span> Khớp</span>
+               <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full border border-outline flex items-center justify-center"><span class="w-1.5 h-1.5 rounded-full ${hashFail?'bg-primary':'bg-transparent'}"></span></span> Lệch</span>
+            </div>
+          </div>
+          ${bv.explorer?`<div class="pt-2 font-sans"><a href="${bv.explorer}" target="_blank" class="text-primary text-[11px] hover:underline flex items-center gap-1">🔗 Smart Contract trên Etherscan Block Explorer ↗</a></div>`:''}
+        </div>
+      </div>
+
+      <div class="glass-panel super-ellipse overflow-hidden flex flex-col text-left md:col-span-2">
+        <div class="flex items-center justify-between p-4 border-b border-outline-variant/20">
+          <div class="flex items-center gap-2 text-primary font-bold text-xs">
+            <span class="material-symbols-outlined text-sm">cloud</span> Web3 Immutable Node Metadata
+          </div>
+        </div>
+        <div class="p-5 space-y-3 text-xs font-mono text-[11px]">
+          <div class="p-2 bg-black/20 rounded border border-outline-variant/10 space-y-1">
+            <span class="text-on-surface-variant font-sans block text-[9px] uppercase">Transaction Hash</span>
+            <span class="break-all text-white text-[10px] block">${c.tx_hash||'–'}</span>
+            ${c.tx_hash&&c.tx_hash!=='pending'?`<a href="https://sepolia.etherscan.io/tx/${c.tx_hash}" target="_blank" class="text-primary hover:underline font-sans text-[10px] inline-block mt-1">Biên nhận giao dịch trên Etherscan ↗</a>`:''}
+          </div>
+          ${c.ipfs_url||data.ipfsUrl?`
+          <div class="p-2 bg-black/20 rounded border border-outline-variant/10 space-y-1">
+            <span class="text-on-surface-variant font-sans block text-[9px] uppercase">IPFS CID / URL</span>
+            <span class="break-all text-white text-[10px] block">${c.ipfs_cid||data.ipfsUrl||'–'}</span>
+            <a href="${c.ipfs_url||data.ipfsUrl}" target="_blank" class="text-primary hover:underline font-sans text-[10px] inline-block mt-1">Mở cổng liên kết IPFS Gateway ↗</a>
+          </div>`:''}
+        </div>
+      </div>
+
+      ${grades.length ? `
+      <div class="glass-panel rounded-3xl overflow-hidden text-left md:col-span-2">
+        <div class="p-4 bg-white/[0.01] border-b border-outline-variant/20 flex justify-between items-center px-6">
+          <span class="text-xs font-bold text-white flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary text-sm">analytics</span> Bảng điểm tốt nghiệp chi tiết
+          </span>
+          <span class="text-[10px] font-mono px-2 py-0.5 bg-white/5 rounded border border-white/10 text-on-surface-variant">${grades.length} Học phần</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="bg-white/[0.02] border-b border-outline-variant/10 text-on-surface-variant font-medium">
+                <th class="p-3 pl-6">#</th>
+                <th class="p-3">Học phần môn học</th>
+                <th class="p-3 text-center">Tín chỉ</th>
+                <th class="p-3 text-center">Điểm QT</th>
+                <th class="p-3 text-center">Điểm Thi</th>
+                <th class="p-3 text-center">Tổng Kết</th>
+                <th class="p-3 text-center">Xếp loại</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant/10 text-on-surface-variant">
+              ${grades.map((g,i)=>`
+              <tr class="hover:bg-white/[0.01] transition-colors">
+                <td class="p-3 pl-6 font-mono text-[11px]">${i+1}</td>
+                <td class="p-3 font-semibold text-white">${g.mon}</td>
+                <td class="p-3 text-center">${g.tin_chi}</td>
+                <td class="p-3 text-center font-mono">${g.diem_qt}</td>
+                <td class="p-3 text-center font-mono">${g.diem_thi}</td>
+                <td class="p-3 text-center font-mono font-bold text-white">${g.diem_tk||(+g.diem_qt*.4+ +g.diem_thi*.6).toFixed(2)}</td>
+                <td class="p-3 text-center font-mono font-bold"><span class="${grCls(g.xep_loai)}">${g.xep_loai}</span></td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>` : ''}
+
+      ${chain.length ? `
+      <div class="glass-panel p-6 super-ellipse text-left w-full space-y-4 md:col-span-2">
+        <div class="flex items-center gap-2 border-b border-outline-variant/20 pb-2 text-primary font-bold text-xs">
+          <span class="material-symbols-outlined text-sm">history</span> Nhật ký vòng đời khối (Block Lifecycle)
+        </div>
+        <div class="space-y-4 pl-2">
+          ${chain.map(b=>`
+            <div class="text-xs border-l-2 pl-4 space-y-1" style="border-color:${aColor(b.action)}">
+              <div class="font-bold flex items-center flex-wrap gap-2" style="color:${aColor(b.action)}">
+                <span>${aLabel(b.action)}</span>
+                <span class="text-[10px] font-mono text-on-surface-variant bg-white/5 px-1.5 border border-white/10 rounded">Block #${b.blockNumber||'–'}</span>
+                <span class="text-[10px] text-on-surface-variant/50 ml-auto font-normal">${b.createdAt?.slice(0,16).replace('T',' ')||''}</span>
+              </div>
+              <div class="font-mono text-[11px] text-on-surface-variant/70 break-all">
+                Tx: ${b.txHash||'–'} ${b.txHash&&b.txHash!=='pending'?`<a href="https://sepolia.etherscan.io/tx/${b.txHash}" target="_blank" class="text-primary hover:underline">↗</a>`:''}
+              </div>
+              ${b.changeNote?`<div class="text-[11px] text-on-surface-variant/40 italic">${b.changeNote} · Ký duyệt: ${b.changedBy||''}</div>`:''}
+            </div>`).join('')}
+        </div>
+      </div>` : ''}
+
+    </div><div class="flex flex-wrap justify-end gap-3 pt-3 border-t border-outline-variant/20 w-full">
+      <button class="h-11 px-5 rounded-xl border border-outline-variant text-xs text-on-surface font-semibold hover:bg-white/5 transition-colors" onclick="document.getElementById('resultArea').innerHTML='<div class=&quot;glass-panel p-8 super-ellipse flex flex-col items-center justify-center text-center space-y-6&quot;><div class=&quot;relative w-32 h-32 flex items-center justify-center&quot;><div class=&quot;absolute inset-0 bg-primary/20 blur-2xl rounded-full&quot;></div><img src=&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuCbVsgaS99vPvAqXA1CtwUG6qdcjAVT1MzN2jD1qcqezC2YaORp6zQySKuZet12xLW4fZdNA0HFXWJCPsS6V7eAS4ASkqeKw6qjmqZHzI4uWtNSIWsEl90B0IGDconjVvwPe0FHyyjZJKCzizFSrGUZH4_8ay4CNkUN7njLjIOCPxM6ShETtnR8OV4HM2DN_fs8kQnPmdZU56nalX3jtOPLJfDS0bUIC-12K4Wuw5NJLvg8ldispmyMmCmiMo3_h3NAaUq5a6t0qa9i&quot; class=&quot;w-24 h-24 object-cover rounded-3xl animate-float relative z-10 border border-white/20&quot;/></div><div class=&quot;space-y-2&quot;><h3 class=&quot;font-title-md text-title-md text-on-surface&quot;&gt;Sẵn sàng xác thực</h3&gt;<p class=&quot;text-on-surface-variant font-body-sm text-body-sm&quot;&gt;Nhập mã văn bằng hoặc dán URL từ mã QR để kiểm tra tính hợp lệ trên Sepolia Blockchain</p></div&gt;</div>';document.getElementById('searchId').value=''">
+        ← Xác thực mới
+      </button>
+      <button class="h-11 px-5 rounded-xl bg-surface-container-highest border border-outline-variant/40 hover:bg-surface-bright text-xs font-bold text-white flex items-center gap-1 transition-all shadow-md shadow-black/40" onclick="openV2ModalFromResult('${c.id||c.cert_id||''}','${c.mssv||''}')">
+        <span class="material-symbols-outlined text-[16px] text-secondary-fixed-dim">image</span> Xem ảnh văn bằng gốc
+      </button>
+      <button class="h-11 px-5 rounded-xl bg-primary text-on-primary font-bold text-xs flex items-center gap-1 transition-all hover:brightness-110" onclick="window.print()">
+        Xuất báo cáo &nbsp;→
+      </button>
+    </div>
+
+    ${location.search.includes('debug=1') ? `
+    <details class="text-left" style="margin-top:16px;font-size:.73rem">
+      <summary style="cursor:pointer;color:var(--outline);padding:8px 0">🔧 Raw API response (debug)</summary>
+      <pre style="background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:14px;overflow:auto;font-family:monospace;font-size:.7rem;color:#aec6ff;max-height:300px">${JSON.stringify(data,null,2)}</pre>
+    </details>` : ''}
+
+  </div>`;
+}
+
+function showToast(msg, type='ok') {
+  const el = document.getElementById('toast');
+  const div = document.createElement('div');
+  div.className = `toast-item toast-${type}`;
+  div.innerHTML = `<span class="material-symbols-outlined text-[16px]">${type==='err'?'report':'info'}</span><span>${msg}</span>`;
+  el.appendChild(div);
+  setTimeout(() => div.remove(), 3200);
+}
+
+
+// ══════════════════════════════════════════════════════════
+//  XÁC THỰC LỚP 2 – QUẢN LÝ STATE
+// ══════════════════════════════════════════════════════════
+let v2State = {
+  step: 1,
+  certIdInput: '',
+  verifyToken: '',
+  certPreview: null,
+};
+
+function openV2ModalFromResult(certId, mssv) {
+  openV2Modal('', mssv);
+}
+
+function openV2Modal(prefillCertId = '', prefillMssv = '') {
+  v2State = { step: 1, certIdInput: '', verifyToken: '', certPreview: null };
+  document.getElementById('v2Mssv').value    = prefillMssv || '';  
+  document.getElementById('v2HoTen').value   = '';   
+  document.getElementById('v2CertId').value  = prefillCertId || '';  
+  document.getElementById('v2NgayCap').value = '';
+  v2SetStep(1);
+  clearV2Alert(1); clearV2Alert(2);
+  const m = document.getElementById('v2Modal');
+  m.classList.remove('hidden'); m.classList.add('flex');
+  setTimeout(() => document.getElementById('v2Mssv').focus(), 200);
+}
+
+function closeV2Modal() {
+  const m = document.getElementById('v2Modal');
+  m.classList.remove('flex'); m.classList.add('hidden');
+}
+
+document.getElementById('v2Modal').addEventListener('click', function(e) {
+  if (e.target === this) closeV2Modal();
+});
+
+function v2SetStep(step) {
+  v2State.step = step;
+  [1,2,3].forEach(s => {
+    document.getElementById('v2Panel' + s).classList.toggle('hidden', s !== step);
+    const ind = document.getElementById('stepInd' + s);
+    ind.classList.remove('text-primary', 'text-emerald-400', 'text-on-surface-variant/40');
+    if (s < step) ind.classList.add('text-emerald-400');
+    else if (s === step) ind.classList.add('text-primary');
+    else ind.classList.add('text-on-surface-variant/40');
+  });
+
+  document.getElementById('stepLine1').classList.toggle('bg-emerald-400', step > 1);
+  document.getElementById('stepLine2').classList.toggle('bg-emerald-400', step > 2);
+
+  const btnBack = document.getElementById('v2BtnBack');
+  const btnNext = document.getElementById('v2BtnNext');
+  btnBack.classList.toggle('hidden', step === 1 || step === 3);
+
+  if (step === 3) {
+    btnNext.textContent = '✕ Đóng';
+    btnNext.onclick = closeV2Modal;
+  } else {
+    btnNext.textContent = step === 2 ? '🔓 Xem ảnh scan →' : 'Tiếp theo →';
+    btnNext.onclick = v2NextStep;
+  }
+}
+
+function v2GoBack() {
+  if (v2State.step === 2) v2SetStep(1);
+}
+
+async function v2NextStep() {
+  if (v2State.step === 1) await doStep1();
+  else if (v2State.step === 2) await doStep2();
+}
+
+function showV2Alert(panel, msg, type = 'err') {
+  const el = document.getElementById('v2Alert' + panel);
+  el.textContent = msg;
+  el.classList.remove('hidden');
+}
+function clearV2Alert(panel) {
+  const el = document.getElementById('v2Alert' + panel);
+  el.classList.add('hidden');
+  el.textContent = '';
+}
+
+// Giữ nguyên logic đóng gói nút băm loading nguyên bản
+function setV2Loading(loading, label = 'Đang xử lý...') {
+  const btn = document.getElementById('v2BtnNext');
+  btn.disabled = loading;
+  if (loading) btn.innerHTML = `<span class="material-symbols-outlined animate-spin text-[13px] inline-block mr-1">progress_activity</span> ${label}`;
+}
+
+async function doStep1() {
+  const mssv = document.getElementById('v2Mssv').value.trim();
+  if (!mssv) { showV2Alert(1, 'Vui lòng nhập mã số sinh viên (MSSV)'); return; }
+  clearV2Alert(1);
+  setV2Loading(true, 'Đang tìm văn bằng...');
+
+  try {
+    const res  = await fetch(BACKEND + '/cert-scan/verify-step1', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mssv: mssv }),
+    });
+    const data = await res.json().catch(() => ({}));
+
+    if (!res.ok) {
+      showV2Alert(1, data.error || 'Không tìm thấy văn bằng hoặc chưa có ảnh scan');
+      setV2Loading(false);
+      return;
+    }
+
+    v2State.verifyToken = data.verify_token;
+    v2State.mssvInput   = mssv;
+    v2State.certPreview = data.cert_preview || {};
+
+    const p = v2State.certPreview;
+    const initials = (p.ho_ten || '?').split(' ').map(w => w[0]).slice(-2).join('').toUpperCase();
+    document.getElementById('v2PreviewAvatar').textContent = initials;
+    document.getElementById('v2PreviewName').textContent   = p.ho_ten || '–';
+    document.getElementById('v2PreviewSub').textContent    = `MSSV: ${v2State.mssvInput || p.mssv || '–'} · ${p.nganh || '–'} · ${p.he || '–'}`;
+    document.getElementById('v2PreviewBadge').classList.remove('hidden');
+
+    v2SetStep(2);
+    setTimeout(() => document.getElementById('v2HoTen').focus(), 150);  
+  } catch(e) {
+    showV2Alert(1, 'Lỗi kết nối: ' + e.message);
+  } finally {
+    setV2Loading(false);
+  }
+}
+
+async function doStep2() {
+  const hoTen   = document.getElementById('v2HoTen').value.trim();
+  const certId  = document.getElementById('v2CertId').value.trim().toUpperCase();
+  const ngayCap = document.getElementById('v2NgayCap').value.trim();
+
+  if (!hoTen || !certId || !ngayCap) {
+    showV2Alert(2, 'Vui lòng điền đầy đủ: họ tên, mã số văn bằng và ngày cấp');
+    return;
+  }
+  clearV2Alert(2);
+  setV2Loading(true, 'Đang xác thực & tải ảnh...');
+
+  try {
+    const res  = await fetch(BACKEND + '/cert-scan/verify-step2', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        verify_token: v2State.verifyToken,
+        ho_ten:       hoTen,
+        cert_id:      certId,
+        ngay_cap:     ngayCap,
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+
+    if (!res.ok) {
+      showV2Alert(2, data.error || 'Thông tin không khớp. Vui lòng kiểm tra lại.');
+      setV2Loading(false);
+      return;
+    }
+
+    renderScanResult(data);
+    v2SetStep(3);
+  } catch(e) {
+    showV2Alert(2, 'Lỗi kết nối: ' + e.message);
+  } finally {
+    setV2Loading(false);
+  }
+}
+
+function renderScanResult(data) {
+  const scan    = data.scan_image || {};
+  const bcOk    = data.blockchain_match === true;
+  const revoked = data.is_revoked === true;
+  const warns   = data.warnings || [];
+
+  let badgeHtml = '';
+  if (revoked) {
+    badgeHtml = `<div class="p-3 bg-error/10 border border-error/20 text-error rounded-xl text-xs font-bold">🚫 Văn bằng này đã bị THU HỒI bởi nhà trường – Không còn giá trị pháp lý</div>`;
+  } else if (!bcOk) {
+    badgeHtml = `<div class="p-3 bg-amber-500/10 border border-amber-500/20 text-amber-400 rounded-xl text-xs font-bold">⚠️ Dữ liệu không khớp blockchain – Có thể đã bị chỉnh sửa.</div>`;
+  } else {
+    badgeHtml = `<div class="p-3 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-xl text-xs font-bold">✅ Dữ liệu khớp với Sepolia Blockchain · Văn bằng HỢP LỆ</div>`;
+  }
+
+  let imageHtml = '';
+  if (scan.data) {
+    if (scan.mime_type === 'application/pdf') {
+      const pdfSrc = 'data:application/pdf;base64,' + scan.data;
+      imageHtml = `
+        <div class="w-full h-96 border border-outline-variant/30 rounded-xl overflow-hidden mt-3 shadow-2xl">
+          <embed src="${pdfSrc}" type="application/pdf" width="100%" height="100%">
+        </div>`;
+    } else {
+      const imgSrc = 'data:' + scan.mime_type + ';base64,' + scan.data;
+      imageHtml = `
+        <div class="relative w-full rounded-xl overflow-hidden border border-outline-variant/20 bg-black/50 p-1 shadow-inner select-none mt-3">
+          <img src="${imgSrc}" class="w-full h-auto object-contain pointer-events-none rounded" oncontextmenu="return false" draggable="false">
+          <div class="absolute inset-0 z-10" oncontextmenu="return false"></div>
+        </div>
+        <div class="text-center text-[10px] text-on-surface-variant/40 mt-1">🔒 Ảnh chỉ để xem · Không thể tải xuống</div>`;
+    }
+  } else {
+    imageHtml = `<div class="w-full p-6 text-center text-xs text-on-surface-variant bg-black/20 rounded-xl mt-3">⚠️ Không nhận được dữ liệu ảnh từ server</div>`;
+  }
+
+  const fmtBytes = b => b > 1048576 ? (b/1048576).toFixed(1)+'MB' : Math.round(b/1024)+'KB';
+  const metaHtml = scan.mime_type ? `
+    <div class="flex flex-wrap gap-2 justify-center text-[10px] font-mono text-on-surface-variant/50 mt-3">
+      <span>📁 ${scan.mime_type}</span>
+      ${scan.file_size ? `<span>💾 ${fmtBytes(scan.file_size)}</span>` : ''}
+      <span>🔏 Xác thực ${new Date().toLocaleTimeString('vi-VN')}</span>
+    </div>` : '';
+
+  document.getElementById('v2ScanContent').innerHTML = `
+    <div class="w-full text-center">
+      ${badgeHtml}
+      ${imageHtml}
+      ${metaHtml}
+      ${warns.length ? `<div class="p-3 text-[11px] bg-amber-500/5 text-amber-300 border border-amber-500/10 rounded-xl mt-2 text-left">${warns.map(w=>`• ${w}`).join('<br>')}</div>` : ''}
+    </div>`;
+}
+
+
+// ══════════════════════════════════════════════════════════
+//  QR DECODER – THUẦN JAVASCRIPT HỆ THỐNG MÃ HÓA
+// ══════════════════════════════════════════════════════════
+(function(global){
+"use strict";
+
+var MASKS = [
+  function(r,c){return (r+c)%2===0;},
+  function(r,c){return r%2===0;},
+  function(r,c){return c%3===0;},
+  function(r,c){return (r+c)%3===0;},
+  function(r,c){return (Math.floor(r/2)+Math.floor(c/3))%2===0;},
+  function(r,c){return (r*c)%2+(r*c)%3===0;},
+  function(r,c){return ((r*c)%2+(r*c)%3)%2===0;},
+  function(r,c){return ((r+c)%2+(r*c)%3)%2===0;}
+];
+
+function ccBits(mode, version) {
+  if (mode === 1) return version < 10 ? 10 : version < 27 ? 12 : 14;
+  if (mode === 2) return version < 10 ? 9  : version < 27 ? 11 : 13;
+  if (mode === 4) return version < 10 ? 8  : 16;
+  return 8;
+}
+
+function decodeData(bits, version) {
+  var pos = 0;
+  function readBits(n) {
+    var v = 0;
+    for (var i = 0; i < n; i++) v = (v << 1) | (pos < bits.length ? bits[pos++] : 0);
+    return v;
+  }
+  var ALNUM = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:';
+  var result = '';
+  while (pos + 4 <= bits.length) {
+    var mode = readBits(4);
+    if (mode === 0) break;
+    if (mode === 1) { 
+      var count = readBits(ccBits(1, version));
+      for (var i = 0; i < Math.floor(count/3); i++) {
+        var v = readBits(10);
+        result += String(Math.floor(v/100)) + String(Math.floor((v%100)/10)) + String(v%10);
+      }
+      var rem = count % 3;
+      if (rem === 2) { var v = readBits(7); result += String(Math.floor(v/10)) + String(v%10); }
+      else if (rem === 1) result += String(readBits(4));
+    } else if (mode === 2) { 
+      var count = readBits(ccBits(2, version));
+      for (var i = 0; i < Math.floor(count/2); i++) {
+        var v = readBits(11);
+        result += ALNUM[Math.floor(v/45)] + ALNUM[v%45];
+      }
+      if (count % 2) result += ALNUM[readBits(6)];
+    } else if (mode === 4) { 
+      var count = readBits(ccBits(4, version));
+      var bytes = [];
+      for (var i = 0; i < count; i++) bytes.push(readBits(8));
+      try { result += new TextDecoder('utf-8').decode(new Uint8Array(bytes)); }
+      catch(e) { result += bytes.map(function(b){ return String.fromCharCode(b); }).join(''); }
+    } else break;
+  }
+  return result;
+}
+
+function decodeQRImageData(imgData, w, h) {
+  var gray = new Uint8Array(w * h);
+  for (var i = 0; i < w * h; i++) {
+    var p = i * 4;
+    gray[i] = (77*imgData[p] + 150*imgData[p+1] + 29*imgData[p+2]) >> 8;
+  }
+  var binary = new Uint8Array(w * h);
+  var bsz = Math.max(8, Math.floor(Math.min(w, h) / 16));
+  for (var y = 0; y < h; y++) {
+    for (var x = 0; x < w; x++) {
+      var x0=Math.max(0,x-bsz), x1=Math.min(w-1,x+bsz);
+      var y0=Math.max(0,y-bsz), y1=Math.min(h-1,y+bsz);
+      var sum=0, cnt=0;
+      for (var yy=y0;yy<=y1;yy+=2) for (var xx=x0;xx<=x1;xx+=2) { sum+=gray[yy*w+xx]; cnt++; }
+      binary[y*w+x] = gray[y*w+x] < (sum/cnt) * 0.85 ? 1 : 0;
+    }
+  }
+  var centers = [];
+  for (var y = 0; y < h; y++) {
+    var runs = [], curV = binary[y*w], curC = 1;
+    for (var x = 1; x < w; x++) {
+      var v = binary[y*w+x];
+      if (v === curV) { curC++; }
+      else { runs.push([curV, curC]); curV = v; curC = 1; }
+    }
+    runs.push([curV, curC]);
+    for (var i = 2; i < runs.length - 2; i++) {
+      if (runs[i-2][0]!==1||runs[i-1][0]!==0||runs[i][0]!==1||runs[i+1][0]!==0||runs[i+2][0]!==1) continue;
+      var a=runs[i-2][1], b=runs[i-1][1], c=runs[i][1], d=runs[i+1][1], e=runs[i+2][1];
+      var mod = (a+b+c+d+e) / 7;
+      if (mod < 1.5) continue;
+      if (Math.abs(c - 3*mod) > mod*0.75) continue;
+      if (Math.abs(a-mod)>mod*0.7||Math.abs(b-mod)>mod*0.7||Math.abs(d-mod)>mod*0.7||Math.abs(e-mod)>mod*0.7) continue;
+      var xStart = 0;
+      for (var k = 0; k < i - 2; k++) xStart += runs[k][1];
+      var cx = xStart + a + b + Math.floor(c / 2);
+      centers.push({x: cx, y: y, mod: mod});
+    }
+  }
+  if (centers.length < 3) return null;
+  var clusters = [];
+  for (var i = 0; i < centers.length; i++) {
+    var pt = centers[i], merged = false;
+    for (var j = 0; j < clusters.length; j++) {
+      var cl = clusters[j];
+      var dx = cl.x - pt.x, dy = cl.y - pt.y;
+      if (dx*dx + dy*dy < (pt.mod * 14) * (pt.mod * 14)) {
+        var n = cl.cnt;
+        cl.x = (cl.x*n + pt.x) / (n+1);
+        cl.y = (cl.y*n + pt.y) / (n+1);
+        cl.mod = (cl.mod*n + pt.mod) / (n+1);
+        cl.cnt++; merged = true; break;
+      }
+    }
+    if (!merged) clusters.push({x: pt.x, y: pt.y, mod: pt.mod, cnt: 1});
+  }
+  clusters = clusters.filter(function(c){ return c.cnt >= 2; })
+                     .sort(function(a,b){ return b.cnt - a.cnt; })
+                     .slice(0, 3);
+  if (clusters.length < 3) return null;
+  clusters.sort(function(a,b){ return (a.x+a.y)-(b.x+b.y); });
+  var tl = clusters[0];
+  var other = clusters.slice(1);
+  var tr, bl;
+  if (other[0].x > other[1].x) { tr = other[0]; bl = other[1]; }
+  else { tr = other[1]; bl = other[0]; }
+  if (bl.y < tl.y && tr.y > tl.y) { var tmp = bl; bl = tr; tr = tmp; }
+  var modSize = tl.mod;
+  var dx = tr.x-tl.x, dy = tr.y-tl.y;
+  var topDist = Math.sqrt(dx*dx+dy*dy);
+  if (topDist > 0) modSize = topDist / (topDist / tl.mod < 6 ? 6 : Math.round(topDist / tl.mod));
+  var dxL = bl.x-tl.x, dyL = bl.y-tl.y;
+  var leftDist = Math.sqrt(dxL*dxL+dyL*dyL);
+  modSize = (topDist + leftDist) / 2 / 6;
+  if (modSize < 1) return null;
+  var version = Math.max(1, Math.min(10, Math.round((topDist / modSize + 1 - 14) / 4)));
+  var size = 4 * version + 17;
+  var brx = tr.x + bl.x - tl.x, bry = tr.y + bl.y - tl.y;
+  function sampleModule(r, c) {
+    var u = c / (size-1), v = r / (size-1);
+    var px = tl.x*(1-u)*(1-v) + tr.x*u*(1-v) + bl.x*(1-u)*v + brx*u*v;
+    var py = tl.y*(1-u)*(1-v) + tr.y*u*(1-v) + bl.y*(1-u)*v + bry*u*v;
+    var ix = Math.round(px), iy = Math.round(py);
+    if (ix<0||ix>=w||iy<0||iy>=h) return 0;
+    return binary[iy*w+ix];
+  }
+  var mat = [];
+  for (var r = 0; r < size; r++) {
+    mat[r] = new Uint8Array(size);
+    for (var c = 0; c < size; c++) mat[r][c] = sampleModule(r, c);
+  }
+  function readFormatBits(mat, size) {
+    var pos1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+    var pos2 = [[size-1,8],[size-2,8],[size-3,8],[size-4,8],[size-5,8],[size-6,8],[size-7,8],[8,size-8],[8,size-7],[8,size-6],[8,size-5],[8,size-4],[8,size-3],[8,size-2],[8,size-1]];
+    function tryRead(positions) {
+      var raw = 0;
+      for (var i = 0; i < 15; i++) raw = (raw << 1) | mat[positions[i][0]][positions[i][1]];
+      raw ^= 0x5412;
+      return raw;
+    }
+    return [tryRead(pos1), tryRead(pos2)];
+  }
+  var fmtCandidates = readFormatBits(mat, size);
+  var fmt = fmtCandidates[0];
+  var bestMask = (fmt >> 10) & 7;
+  var isFn = new Uint8Array(size * size);
+  for (var r=0;r<9;r++) for (var c=0;c<9;c++) isFn[r*size+c]=1;
+  for (var r=0;r<9;r++) for (var c=size-8;c<size;c++) isFn[r*size+c]=1;
+  for (var r=size-8;r<size;r++) for (var c=0;c<9;c++) isFn[r*size+c]=1;
+  for (var i=0;i<size;i++) { isFn[6*size+i]=1; isFn[i*size+6]=1; }
+  isFn[(4*version+9)*size+8] = 1;
+  var AP_LOCS = {1:[],2:[6,18],3:[6,22],4:[6,26],5:[6,30],6:[6,34],7:[6,22,38],8:[6,24,42],9:[6,26,46],10:[6,28,50]};
+  var locs = AP_LOCS[version] || [];
+  for (var ai=0;ai<locs.length;ai++) for (var bi=0;bi<locs.length;bi++) {
+    if ((ai===0&&bi===0)||(ai===0&&bi===locs.length-1)||(ai===locs.length-1&&bi===0)) continue;
+    var ar=locs[ai], ac=locs[bi];
+    for (var dr=-2;dr<=2;dr++) for (var dc=-2;dc<=2;dc++) isFn[(ar+dr)*size+(ac+dc)]=1;
+  }
+  var bits = [];
+  var goUp = true;
+  for (var col = size-1; col >= 1; col -= 2) {
+    if (col === 6) col = 5;
+    for (var ri = 0; ri < size; ri++) {
+      var r = goUp ? (size - 1 - ri) : ri;
+      for (var dc = 0; dc <= 1; dc++) {
+        var c = col - dc;
+        if (isFn[r*size+c]) continue;
+        bits.push(mat[r][c] ^ (MASKS[bestMask](r, c) ? 1 : 0));
+      }
+    }
+    goUp = !goUp;
+  }
+  var result = decodeData(bits, version);
+  if (!result || result.length === 0) {
+    var fmt2 = fmtCandidates[1];
+    var mask2 = (fmt2 >> 10) & 7;
+    if (mask2 !== bestMask) {
+      var bits2 = [];
+      goUp = true;
+      for (var col = size-1; col >= 1; col -= 2) {
+        if (col === 6) col = 5;
+        for (var ri = 0; ri < size; ri++) {
+          var r = goUp ? (size-1-ri) : ri;
+          for (var dc = 0; dc <= 1; dc++) {
+            var c = col - dc;
+            if (isFn[r*size+c]) continue;
+            bits2.push(mat[r][c] ^ (MASKS[mask2](r, c) ? 1 : 0));
+          }
+        }
+        goUp = !goUp;
+      }
+      result = decodeData(bits2, version);
+    }
+  }
+  return (result && result.length > 0) ? result : null;
+}
+
+global.decodeQRFromImageData = function(data, width, height) {
+  try { return decodeQRImageData(data, width, height); }
+  catch(e) { return null; }
+};
+
+})(window);
+
+
+// ── Camera & Tab Control ──
+let cameraStream = null, scanLoop = null, activeTab = 'camera';
+
+function openScanner() {
+  const m = document.getElementById('qrModal');
+  m.classList.remove('hidden'); m.classList.add('flex');
+  setQrStatus('', null);
+  switchTab('camera');
+}
+
+function closeScanner() {
+  const m = document.getElementById('qrModal');
+  m.classList.remove('flex'); m.classList.add('hidden');
+  stopCamera();
+  document.getElementById('qrFileInput').value = '';
+  document.getElementById('uploadPreview').style.display = 'none';
+  setQrStatus('', null);
+}
+
+function switchTab(tab) {
+  activeTab = tab;
+  var isCamera = tab === 'camera';
+  document.getElementById('panelCamera').style.display = isCamera ? 'block' : 'none';
+  document.getElementById('panelUpload').style.display = isCamera ? 'none' : 'block';
+  var tCam = document.getElementById('tabCamera');
+  var tUp  = document.getElementById('tabUpload');
+  
+  if (isCamera) {
+    tCam.className = "flex-1 py-2 text-center text-xs font-bold rounded-xl transition-all bg-primary text-on-primary";
+    tUp.className = "flex-1 py-2 text-center text-xs font-bold rounded-xl transition-all hover:bg-white/5 text-outline";
+    stopCamera(); startCamera();
+  } else {
+    tCam.className = "flex-1 py-2 text-center text-xs font-bold rounded-xl transition-all hover:bg-white/5 text-outline";
+    tUp.className = "flex-1 py-2 text-center text-xs font-bold rounded-xl transition-all bg-primary text-on-primary";
+    stopCamera();
+  }
+  setQrStatus('', null);
+}
+
+function startCamera() {
+  var video = document.getElementById('qrVideo');
+  var camError = document.getElementById('camError');
+  camError.classList.add('hidden');
+  if (!navigator.mediaDevices?.getUserMedia) {
+    showCamError('Trình duyệt không hỗ trợ camera. Dùng Chrome/Edge mới nhất.');
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({
+    video: { facingMode: { ideal: 'environment' }, width: { ideal: 640 }, height: { ideal: 640 } }
+  }).then(function(stream) {
+    cameraStream = stream;
+    video.srcObject = stream;
+    video.play();
+    video.addEventListener('loadedmetadata', startScanLoop, { once: true });
+  }).catch(function(err) {
+    showCamError(err.name === 'NotAllowedError'
+      ? 'Bạn chưa cấp quyền camera. Nhấn khóa bảo mật trên trình duyệt để cho phép.'
+      : 'Không thể mở camera: ' + err.message);
+  });
+}
+
+function showCamError(msg) {
+  var el = document.getElementById('camError');
+  el.textContent = msg; el.classList.remove('hidden');
+}
+
+function startScanLoop() {
+  var video = document.getElementById('qrVideo');
+  var canvas = document.getElementById('qrCanvas');
+  var ctx = canvas.getContext('2d', { willReadFrequently: true });
+  var lastW = 0, lastH = 0, busy = false;
+  
+  function tick() {
+    if (!cameraStream || activeTab !== 'camera') return;
+    if (!busy && video.readyState >= 2) {
+      busy = true;
+      var vw = video.videoWidth, vh = video.videoHeight;
+      if (vw !== lastW || vh !== lastH) {
+        canvas.width = vw; canvas.height = vh;
+        ctx = canvas.getContext('2d', { willReadFrequently: true });
+        lastW = vw; lastH = vh;
+      }
+      ctx.drawImage(video, 0, 0);
+      var raw = decodeQRFromCanvas(canvas, ctx);
+      if (raw) { onQrDecoded(raw); return; }
+      busy = false;
+    }
+    scanLoop = requestAnimationFrame(tick);
+  }
+  scanLoop = requestAnimationFrame(tick);
+}
+
+function stopCamera() {
+  if (scanLoop) { cancelAnimationFrame(scanLoop); scanLoop = null; }
+  if (cameraStream) { cameraStream.getTracks().forEach(function(t){t.stop();}); cameraStream = null; }
+  var video = document.getElementById('qrVideo');
+  if (video) video.srcObject = null;
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  var fileInput  = document.getElementById('qrFileInput');
+  var uploadZone = document.getElementById('uploadZone');
+  if(fileInput && uploadZone) {
+    fileInput.addEventListener('change', function(e) {
+      var file = e.target.files && e.target.files[0];
+      if (file) processImageFile(file);
+    });
+    uploadZone.addEventListener('click', function() { fileInput.click(); });
+    uploadZone.addEventListener('dragover', function(e) {
+      e.preventDefault();
+      uploadZone.classList.add('drag-over');
+    });
+    uploadZone.addEventListener('dragleave', function() {
+      uploadZone.classList.remove('drag-over');
+    });
+    uploadZone.addEventListener('drop', function(e) {
+      e.preventDefault();
+      uploadZone.classList.remove('drag-over');
+      var file = e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) processImageFile(file);
+    });
+  }
+});
+
+function decodeQRFromCanvas(canvas, ctx) {
+  if (!ctx) ctx = canvas.getContext('2d', { willReadFrequently: true });
+  var imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  if (typeof jsQR !== 'undefined') {
+    var result = jsQR(imgData.data, canvas.width, canvas.height, { inversionAttempts: 'attemptBoth' });
+    if (result && result.data) return result.data;
+  }
+  return null;
+}
+
+function tryDecodeAllStrategies(img) {
+  var canvas = document.createElement('canvas');
+  var raw;
+  var W = img.naturalWidth, H = img.naturalHeight;
+  var PAD = 60;
+
+  function draw(targetW, targetH, pad, filter) {
+    canvas.width  = targetW + pad * 2;
+    canvas.height = targetH + pad * 2;
+    var c = canvas.getContext('2d', { willReadFrequently: true });
+    c.fillStyle = '#ffffff';
+    c.fillRect(0, 0, canvas.width, canvas.height);
+    c.filter = filter || 'none';
+    c.drawImage(img, pad, pad, targetW, targetH);
+    c.filter = 'none';
+    return c;
+  }
+
+  var ctx;
+  ctx = draw(W, H, PAD);
+  raw = decodeQRFromCanvas(canvas, ctx); if (raw) return raw;
+
+  var sc = 400 / Math.max(W, H);
+  ctx = draw(Math.round(W*sc), Math.round(H*sc), PAD);
+  raw = decodeQRFromCanvas(canvas, ctx); if (raw) return raw;
+
+  sc = 600 / Math.max(W, H);
+  ctx = draw(Math.round(W*sc), Math.round(H*sc), PAD);
+  raw = decodeQRFromCanvas(canvas, ctx); if (raw) return raw;
+
+  sc = 400 / Math.max(W, H);
+  ctx = draw(Math.round(W*sc), Math.round(H*sc), PAD, 'contrast(2.5) grayscale(1)');
+  raw = decodeQRFromCanvas(canvas, ctx); if (raw) return raw;
+
+  ctx = draw(W, H, PAD, 'contrast(2.5) brightness(1.1) grayscale(1)');
+  raw = decodeQRFromCanvas(canvas, ctx); if (raw) return raw;
+
+  sc = 800 / Math.max(W, H);
+  ctx = draw(Math.round(W*sc), Math.round(H*sc), PAD);
+  raw = decodeQRFromCanvas(canvas, ctx); if (raw) return raw;
+
+  ctx = draw(W, H, PAD, 'invert(1)');
+  raw = decodeQRFromCanvas(canvas, ctx); if (raw) return raw;
+
+  return null;
+}
+
+function processImageFile(file) {
+  if (!file.type.startsWith('image/')) {
+    setQrStatus('❌ Vui lòng chọn file ảnh (JPG, PNG, WebP)', 'err'); return;
+  }
+  var fr = new FileReader();
+  fr.onload = function(e) {
+    document.getElementById('previewImg').src = e.target.result;
+    document.getElementById('previewName').textContent = file.name;
+    document.getElementById('uploadPreview').style.display = 'block';
+  };
+  fr.readAsDataURL(file);
+  setQrStatus('⏳ Đang đọc mã QR...', 'info');
+
+  var img = new Image();
+  img.onload = function() {
+    var raw = tryDecodeAllStrategies(img);
+    if (raw) { onQrDecoded(raw); return; }
+    setQrStatus('❌ Không đọc được QR. Thử chụp lại rõ nét hơn.', 'err');
+  };
+  img.onerror = function() { setQrStatus('❌ Không thể đọc file ảnh.', 'err'); };
+  img.src = URL.createObjectURL(file);
+}
+
+function onQrDecoded(raw) {
+  stopCamera();
+  raw = raw.trim();
+  var mssv = '';
+
+  try {
+    var url = new URL(raw);
+    var mssvParam = url.searchParams.get('mssv');
+    if (mssvParam) {
+      mssv = mssvParam.trim();
+    } else {
+      var idParam = url.searchParams.get('id') || url.searchParams.get('cert') || url.searchParams.get('certId');
+      if (idParam) {
+        setQrStatus('✅ Đã đọc mã văn bằng: ' + idParam, 'ok');
+        setTimeout(function() {
+          closeScanner();
+          document.getElementById('searchId').value = idParam.toUpperCase();
+          doVerify();
+        }, 800);
+        return;
+      }
+    }
+  } catch(e) {
+    mssv = raw.replace(/\s+/g, '');
+  }
+
+  if (!mssv) {
+    setQrStatus('❌ QR không chứa payload cấu trúc hợp lệ.', 'err');
+    return;
+  }
+
+  setQrStatus('✅ Đã đọc MSSV: ' + mssv, 'ok');
+  setTimeout(function() {
+    closeScanner();
+    document.getElementById('searchId').value = mssv;
+    doVerify();
+  }, 800);
+}
+
+function setQrStatus(msg, type) {
+  var el = document.getElementById('qrStatus');
+  if (!msg) { el.classList.add('hidden'); return; }
+  el.textContent = msg; el.classList.remove('hidden');
+  el.className = "p-3 rounded-xl text-xs font-semibold text-center " + (type==='ok'?'bg-emerald-500/10 text-emerald-400':type==='err'?'bg-red-500/10 text-red-400':'bg-primary/10 text-primary');
+}
+
+document.getElementById('qrModal').addEventListener('click', function(e) {
+  if (e.target === this) closeScanner();
+});
+</script>
+
+<script>
+    // Particle Atmospheric Glow Engine 
+    const canvas = document.getElementById('particles-js');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function initParticles() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        particles = [];
+        const particleCount = Math.floor(window.innerWidth / 20);
+        
+        for (let i = 0; i < particleCount; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                radius: Math.random() * 2 + 1,
+                speedX: (Math.random() - 0.5) * 0.5,
+                speedY: (Math.random() - 0.5) * 0.5,
+                opacity: Math.random() * 0.5 + 0.1
+            });
+        }
+    }
+
+    function drawParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const scrollOffset = window.scrollY * 0.2;
+        
+        particles.forEach(p => {
+            ctx.beginPath();
+            ctx.arc(p.x, (p.y - scrollOffset + canvas.height) % canvas.height, p.radius, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(174, 198, 255, ${p.opacity})`;
+            ctx.fill();
+            
+            p.x += p.speedX;
+            p.y += p.speedY;
+
+            if (p.x < 0 || p.x > canvas.width) p.speedX *= -1;
+            if (p.y < 0 || p.y > canvas.height) p.speedY *= -1;
+        });
+        requestAnimationFrame(drawParticles);
+    }
+
+    window.addEventListener('resize', initParticles);
+    initParticles();
+    drawParticles();
+
+    document.addEventListener('mousemove', (e) => {
+        const x = (e.clientX / window.innerWidth) * 20;
+        const y = (e.clientY / window.innerHeight) * 20;
+        const mesh = document.querySelector('.mesh-gradient');
+        if(mesh) mesh.style.transform = `translate(${x}px, ${y}px) scale(1.05)`;
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = "1";
+                entry.target.classList.add('reveal');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
